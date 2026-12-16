@@ -1,0 +1,2 @@
+# Only the USB gadget interface belongs to this daemon; leave other NICs alone.
+SUBSYSTEM=="net", ENV{DEVTYPE}=="gadget", KERNEL=="usb0", ENV{NM_UNMANAGED}="1"

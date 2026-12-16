@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""MCU-following USB role, RNDIS and local IPv4 preparation. No control API."""
+import configparser
+from dataclasses import dataclass
+import hashlib
+import ipaddress
+import json
+import logging
+import os
+from pathlib import Path, PurePosixPath
+import re
+import signal
+import subprocess
+import sys
+import time
+
+LOG = logging.getLogger("pwnagotchihat-usb")
+OVERLAY = "pwnagotchihat-role"
+GADGET = "pwnagotchihat"
+PROTOCOL = 3
+WAITING, COMPLETE = 3, 5
+
+
+class USBError(RuntimeError):
+    pass
+
+
+class UnsupportedFirmware(USBError):
+    pass
+
+
+class PendingCommand(USBError):
+    """A command could not be reaped: stop before starting another Linux USB job."""
+
+
+class StopRequested(BaseException):
+    pass
+
+
+@dataclass(frozen=True)
+class Config:
+    max_speed: str = "full-speed"
+    ipv4: str = "10.0.0.2/24"
+    dev_addr: str = ""
+    host_addr: str = ""
+    serial_number: str = ""
+    overlay_dir: str = "/usr/local/share/pwnagotchihat/overlays"
+
+    @classmethod
+    def load(cls, path):
+        parser = configparser.ConfigParser(interpolation=None)
+        if not parser.read(path, encoding="utf-8"):
+            raise USBError(f"Missing configuration: {path}")
+        if set(parser.sections()) != {"usb"}:
+            raise USBError("Configuration must contain only [usb]")
+        values = dict(parser["usb"])
+        unknown = set(values) - set(cls.__dataclass_fields__)
+        if unknown:
+            raise USBError(f"Unknown configuration fields: {sorted(unknown)}")
+        cfg = cls(**values)
+        if cfg.max_speed not in ("full-speed", "high-speed"):
+            raise USBError("max_speed must be full-speed or high-speed")
+        try:
+            address = ipaddress.IPv4Interface(cfg.ipv4)
+        except ValueError as error:
+            raise USBError("Invalid USB IPv4 address") from error
+        if address.ip in (address.network.network_address, address.network.broadcast_address):
+            raise USBError("USB IP must be a host address")
+        for value in (cfg.dev_addr, cfg.host_addr):
+            if value and (not re.fullmatch(r"[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}", value)
+                          or int(value[:2], 16) & 1):
+                raise USBError("MAC addresses must be unicast")
+        if cfg.dev_addr and cfg.dev_addr.lower() == cfg.host_addr.lower():
+            raise USBError("Device and host MAC must differ")
+        if not PurePosixPath(cfg.overlay_dir).is_absolute():
+            raise USBError("overlay_dir must be absolute")
+        if any(ord(c) < 32 for c in cfg.serial_number) or len(cfg.serial_number) > 126:
+            raise USBError("Invalid USB serial string")
+        return cfg
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    actual: int
+    target: int
+    state: int
+    ack: int  # Read-only compatibility status, never a Linux/MCU handshake.
+    protocol: int = 3
+
+    @classmethod
+    def from_bytes(cls, data):
+        if len(data) != 32 or any(type(v) is not int or not 0 <= v <= 255 for v in data):
+            raise USBError("Incomplete MCU snapshot")
+        if data[8] != 0x6C:
+            raise USBError("Unexpected HAT signature")
+        if data[0x19] != PROTOCOL:
+            raise UnsupportedFirmware(
+                f"MCU USB protocol {data[0x19]} is unsupported; flash the matching autonomous protocol3 APP firmware")
+        if data[3] not in (0, 1) or data[0x12] not in (0, 1):
+            raise USBError("Invalid MCU path")
+        if data[0x17] not in range(6) or data[0x18] not in (1, 2):
+            raise USBError("Invalid MCU phase/status")
+        return cls(data[3], data[0x12], data[0x17], data[0x18], data[0x19])
+
+    @property
+    def desired_role(self):
+        if self.state == WAITING:
+            value = self.target
+        elif self.state in (0, COMPLETE):
+            value = self.actual
+        else:
+            return None
+        return "peripheral" if value else "host"
+
+
+class MCUBus:
+    def __init__(self):
+        try:
+            import smbus2 as smbus
+        except ImportError:
+            import smbus
+        self.bus = smbus.SMBus(1)
+
+    def read(self):
+        return Snapshot.from_bytes(self.bus.read_i2c_block_data(0x50, 0, 32))
+
+    def close(self):
+        self.bus.close()
+
+
+def role_from_gintsts(value):
+    try:
+        number = int(value, 16)
+        if not 0 <= number <= 0xFFFFFFFF:
+            raise ValueError(value)
+    except ValueError as error:
+        raise USBError("Invalid GINTSTS") from error
+    return "host" if number & 1 else "peripheral"
+
+
+def parse_overlays(text):
+    return {int(m.group(1)): m.group(2) for m in
+            re.finditer(r"(?m)^\s*(\d+):\s+([\w.-]+)", text)}
+
+
+def validate_network(address, iface, interfaces):
+    wanted = ipaddress.IPv4Interface(address)
+    for row in interfaces:
+        for item in row.get("addr_info", []):
+            if item.get("family") != "inet":
+                continue
+            found = ipaddress.IPv4Interface(f"{item['local']}/{item['prefixlen']}")
+            if row["ifname"] == iface:
+                if found != wanted:
+                    raise USBError(f"Foreign IPv4 address already assigned to {iface}: {found}")
+            elif wanted.network.overlaps(found.network):
+                raise USBError(f"USB subnet conflicts with {row['ifname']}: {found}")
+
+
+def validate_network_manager(iface, run):
+    try:
+        state = run(["nmcli", "-g", "GENERAL.NM-MANAGED", "device", "show", iface]).strip()
+    except USBError:
+        # Boot can reach USB preparation before NetworkManager acquires its bus name.
+        properties = run(["udevadm", "info", "--query=property", f"/sys/class/net/{iface}"])
+        if "NM_UNMANAGED=1" in properties.splitlines():
+            return
+        raise USBError(f"Cannot establish exclusive network ownership for {iface}")
+    if state != "no":
+        raise USBError(f"{iface} is managed by NetworkManager; ownership conflict")
+
+
+def discover_controller(sys_root=Path("/sys")):
+    driver = sys_root / "bus/platform/drivers/dwc2"
+    candidates = []
+    if driver.is_dir():
+        for entry in driver.iterdir():
+            if (entry / "driver").is_symlink() and (entry / "driver").resolve() == driver.resolve():
+                compatible = entry / "of_node/compatible"
+                if compatible.is_file() and b"brcm,bcm2835-usb" in compatible.read_bytes().split(b"\0"):
+                    candidates.append(entry.resolve())
+    if len(candidates) != 1:
+        raise USBError(f"Expected exactly one bound BCM DWC2 controller, found {len(candidates)}")
+    return candidates[0]
+
+
+def run_command(args, *, input_text=None, timeout=10):
+    env = dict(os.environ, LC_ALL="C")
+    process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True, env=env,
+                               start_new_session=True)
+    try:
+        stdout, stderr = process.communicate(input_text, timeout=timeout)
+    except BaseException:
+        try:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGKILL)
+            else:
+                process.kill()
+        except ProcessLookupError:
+            pass
+        try:
+            process.communicate(timeout=2)
+        except subprocess.TimeoutExpired as error:
+            raise PendingCommand(f"Command still running: {args[0]} pid={process.pid}") from error
+        raise
+    if process.returncode:
+        raise USBError(f"{args[0]} failed ({process.returncode}): {stderr.strip()}")
+    return stdout
+
+
+class LinuxUSB:
+    def __init__(self, cfg, sys_root=Path("/sys"), runner=run_command):
+        self.cfg, self.sys, self.runner = cfg, sys_root, runner
+        self.controller = discover_controller(sys_root)
+        self.driver = self.sys / "bus/platform/drivers/dwc2"
+        self.gadgets = self.sys / "kernel/config/usb_gadget"
+        self.gadget = self.gadgets / GADGET
+        self.deadline = 0.0
+        self.dev_addr, self.host_addr = cfg.dev_addr.lower(), cfg.host_addr.lower()
+        if not self.dev_addr or not self.host_addr:
+            serial = (self.controller / "of_node").resolve().parents[1] / "serial-number"
+            if not serial.is_file():
+                serial = self.sys / "firmware/devicetree/base/serial-number"
+            if not serial.is_file():
+                raise USBError("Set stable dev_addr and host_addr in configuration")
+            digest = hashlib.sha256(serial.read_bytes().strip(b"\0")).digest()
+            self.dev_addr = self.dev_addr or ":".join(f"{n:02x}" for n in (2, *digest[:5]))
+            self.host_addr = self.host_addr or ":".join(f"{n:02x}" for n in (6, *digest[:5]))
+
+    def _run(self, args, input_text=None):
+        remaining = self.deadline - time.monotonic() if self.deadline else 10
+        if remaining <= 0:
+            raise USBError("USB preparation deadline exceeded")
+        return self.runner(args, input_text=input_text, timeout=remaining)
+
+    @staticmethod
+    def _read(path):
+        return path.read_text().rstrip("\0\r\n")
+
+    def _write(self, path, value):
+        # UDC/configfs operations may sleep in the kernel; keep them under the command deadline.
+        self._run(["tee", str(path)], str(value) + "\n")
+
+    def configured_role(self):
+        return self._read(self.controller / "of_node/dr_mode")
+
+    def _bound(self):
+        link = self.controller / "driver"
+        return link.is_symlink() and link.resolve() == self.driver.resolve()
+
+    def _overlays(self):
+        return parse_overlays(self._run(["dtoverlay", "-l"]))
+
+    def _preflight(self):
+        if not self._bound():
+            raise USBError("Controller is not bound to dwc2; manual recovery is required")
+        overlays = self._overlays()
+        if any(name == "dwc2" for name in overlays.values()):
+            raise USBError("Unowned runtime dwc2 overlay: migrate it before starting daemon")
+        if list(overlays.values()).count(OVERLAY) > 1:
+            raise USBError("Multiple owned overlays; refusing ambiguous cleanup")
+        if not (Path(self.cfg.overlay_dir) / (OVERLAY + ".dtbo")).is_file():
+            raise USBError("Owned role overlay is not installed")
+        for module in ("g_ether", "g_serial", "g_cdc", "g_multi"):
+            if (self.sys / "module" / module).exists():
+                raise USBError(f"Conflicting legacy gadget module: {module}")
+        if not self.gadgets.is_dir():
+            raise USBError("USB gadget configfs is unavailable")
+        for other in self.gadgets.iterdir():
+            if other != self.gadget and (other / "UDC").is_file():
+                if self._read(other / "UDC") == self.controller.name:
+                    raise USBError(f"UDC is owned by another gadget: {other.name}")
+        if self.gadget.exists():
+            for folder, allowed in (("functions", {"rndis.usb0"}),
+                                    ("configs", {"c.1"}), ("strings", {"0x409"})):
+                present = {p.name for p in (self.gadget / folder).iterdir()}
+                if present - allowed:
+                    raise USBError(f"Unexpected contents in owned gadget/{folder}")
+            udc = self._read(self.gadget / "UDC")
+            if udc and udc != self.controller.name:
+                raise USBError("Owned gadget is bound to a different controller")
+            config = self.gadget / "configs/c.1"
+            if config.exists():
+                for link in config.iterdir():
+                    if link.is_symlink() and (link.name != "rndis.usb0" or
+                            link.resolve() != (self.gadget / "functions/rndis.usb0").resolve()):
+                        raise USBError("Foreign function link in owned gadget configuration")
+
+    def _iface(self):
+        declared_path = self.gadget / "functions/rndis.usb0/ifname"
+        if not declared_path.is_file():
+            return None
+        declared = self._read(declared_path)
+        current_mac = self._read(self.gadget / "functions/rndis.usb0/dev_addr").lower()
+        matches = []
+        for iface in (self.sys / "class/net").iterdir():
+            address = iface / "address"
+            if address.is_file() and self._read(address).lower() == current_mac:
+                if iface.name != declared:
+                    raise USBError("Configured gadget MAC belongs to an unrelated interface")
+                matches.append(iface.name)
+        if len(matches) > 1:
+            raise USBError("Multiple interfaces have the configured gadget MAC")
+        return matches[0] if matches else None
+
+    def _addresses(self):
+        return json.loads(self._run(["ip", "-j", "-4", "address", "show"]))
+
+    def _remove_network(self):
+        if not self.gadget.exists():
+            return
+        iface = self._iface()
+        if not iface:
+            return
+        rows = self._addresses()
+        wanted = ipaddress.IPv4Interface(self.cfg.ipv4)
+        for row in rows:
+            if row["ifname"] != iface:
+                continue
+            for item in row.get("addr_info", []):
+                if item.get("family") != "inet":
+                    continue
+                if item["local"] != str(wanted.ip) or item["prefixlen"] != wanted.network.prefixlen:
+                    raise USBError(f"Unowned address on {iface}; refusing network cleanup")
+            for item in row.get("addr_info", []):
+                if item.get("family") == "inet":
+                    self._run(["ip", "address", "del", self.cfg.ipv4, "dev", iface])
+        self._run(["ip", "link", "set", "dev", iface, "down"])
+
+    def _release_gadget(self):
+        self._remove_network()
+        if self.gadget.exists() and self._read(self.gadget / "UDC"):
+            self._write(self.gadget / "UDC", "")
+
+    def _destroy_function(self):
+        # Linux 6.12.62 retains the gether netdev after UDC unbind. Destroy its
+        # function instance before deleting the parent gadget/controller device.
+        iface = self._iface()
+        self._release_gadget()
+        function = self.gadget / "functions/rndis.usb0"
+        link = self.gadget / "configs/c.1/rndis.usb0"
+        if link.is_symlink():
+            if link.resolve() != function.resolve():
+                raise USBError("Foreign gadget function link")
+            link.unlink()
+        if function.exists():
+            self._run(["rmdir", str(function)])
+        if iface:
+            end = min(self.deadline, time.monotonic() + 1)
+            while (self.sys / "class/net" / iface).exists():
+                if time.monotonic() >= end:
+                    raise USBError("Gadget netdev survived function removal; controller left bound")
+                time.sleep(.02)
+
+    def _verify_role(self, expected):
+        if not self._bound() or self.configured_role() != expected:
+            raise USBError("Driver/effective device-tree role did not match")
+        path = self.sys / "kernel/debug/usb" / self.controller.name / "regdump"
+        dump = self._run(["cat", str(path)])
+        match = re.search(r"(?m)^GINTSTS\s*=\s*(0x[0-9a-fA-F]+)", dump)
+        if not match or role_from_gintsts(match.group(1)) != expected:
+            raise USBError("Hardware GINTSTS role did not match")
+        LOG.info("Verified role=%s GINTSTS=%s", expected, match.group(1))
+
+    def _set_role(self, target):
+        if self._bound() and self.configured_role() == target:
+            return False
+        self._destroy_function()
+        self._run(["tee", str(self.driver / "unbind")], self.controller.name + "\n")
+        for index, name in self._overlays().items():
+            if name == OVERLAY:
+                self._run(["dtoverlay", "-r", str(index)])
+        self._run(["dtoverlay", "-d", self.cfg.overlay_dir, OVERLAY, f"dr_mode={target}"])
+        if not (self.controller / "driver").exists():
+            self._run(["tee", str(self.driver / "bind")], self.controller.name + "\n")
+        if not self._bound():
+            raise USBError("Controller rebound to unexpected driver")
+        self._verify_role(target)
+        return True
+
+    def _gadget_matches(self):
+        g = self.gadget
+        try:
+            numeric = {"idVendor": 0x2E8A, "idProduct": 0x0013, "bcdUSB": 0x0200,
+                       "bcdDevice": 0x0100, "bDeviceClass": 2}
+            if any(int(self._read(g / key), 0) != value for key, value in numeric.items()):
+                return False
+            if self._read(g / "max_speed") != self.cfg.max_speed:
+                return False
+            if self._read(g / "strings/0x409/serialnumber") != self.cfg.serial_number:
+                return False
+            for key, value in (("dev_addr", self.dev_addr), ("host_addr", self.host_addr)):
+                if self._read(g / "functions/rndis.usb0" / key).lower() != value:
+                    return False
+            return (g / "configs/c.1/rndis.usb0").resolve() == (g / "functions/rndis.usb0").resolve()
+        except (OSError, ValueError):
+            return False
+
+    def _prepare_gadget(self):
+        g = self.gadget
+        if not self._gadget_matches():
+            self._release_gadget()
+            link = g / "configs/c.1/rndis.usb0"
+            if link.is_symlink():
+                if link.resolve() != (g / "functions/rndis.usb0").resolve():
+                    raise USBError("Foreign gadget function link")
+                link.unlink()
+            g.mkdir(exist_ok=True)
+            for key, value in {"idVendor": "0x2e8a", "idProduct": "0x0013",
+                               "bcdUSB": "0x0200", "bcdDevice": "0x0100",
+                               "bDeviceClass": "2", "bDeviceSubClass": "0",
+                               "bDeviceProtocol": "0"}.items():
+                self._write(g / key, value)
+            self._write(g / "max_speed", self.cfg.max_speed)
+            (g / "strings/0x409").mkdir(exist_ok=True)
+            for key, value in {"manufacturer": "Raspberry Pi Ltd.",
+                               "product": "Raspberry Pi USB Gadget",
+                               "serialnumber": self.cfg.serial_number}.items():
+                self._write(g / "strings/0x409" / key, value)
+            (g / "configs/c.1").mkdir(exist_ok=True)
+            self._write(g / "configs/c.1/MaxPower", "250")
+            (g / "functions/rndis.usb0").mkdir(exist_ok=True)
+            self._write(g / "functions/rndis.usb0/dev_addr", self.dev_addr)
+            self._write(g / "functions/rndis.usb0/host_addr", self.host_addr)
+            link = g / "configs/c.1/rndis.usb0"
+            if not link.is_symlink():
+                link.symlink_to(g / "functions/rndis.usb0")
+        if self._read(g / "UDC") != self.controller.name:
+            self._write(g / "UDC", self.controller.name)
+        if not self._gadget_matches():
+            raise USBError("Gadget attributes did not match after configuration")
+
+    def _prepare_network(self):
+        iface = self._iface()
+        if not iface:
+            raise USBError("RNDIS network interface is missing")
+        rows = self._addresses()
+        validate_network(self.cfg.ipv4, iface, rows)
+        wanted = ipaddress.IPv4Interface(self.cfg.ipv4)
+        routes = json.loads(self._run(["ip", "-j", "-4", "route", "show", "table", "main"]))
+        for route in routes:
+            dst = route.get("dst", "default")
+            if route.get("dev") != iface and dst != "default":
+                if wanted.network.overlaps(ipaddress.IPv4Network(dst, strict=False)):
+                    raise USBError(f"USB subnet conflicts with route {dst}")
+        # Do not fight another manager for this interface.
+        if Path("/usr/bin/nmcli").exists():
+            validate_network_manager(iface, self._run)
+        self._run(["ip", "link", "set", "dev", iface, "up"])
+        found = any(row["ifname"] == iface and any(
+            item.get("local") == str(wanted.ip) and item.get("prefixlen") == wanted.network.prefixlen
+            for item in row.get("addr_info", [])) for row in rows)
+        if not found:
+            self._run(["ip", "address", "add", self.cfg.ipv4, "dev", iface])
+        if not self._network_ready():
+            raise USBError("USB interface/IP preparation did not complete")
+
+    def _network_ready(self):
+        iface = self._iface()
+        if not iface:
+            return False
+        flags = self.sys / "class/net" / iface / "flags"
+        if not (int(self._read(flags), 16) & 1):
+            return False
+        wanted = ipaddress.IPv4Interface(self.cfg.ipv4)
+        return any(row["ifname"] == iface and any(
+            item.get("local") == str(wanted.ip) and item.get("prefixlen") == wanted.network.prefixlen
+            for item in row.get("addr_info", [])) for row in self._addresses())
+
+    def is_ready(self, target):
+        self.deadline = 0.0
+        if not self._bound() or self.configured_role() != target:
+            return False
+        if target == "host":
+            if not self.gadget.exists():
+                return True
+            if self._read(self.gadget / "UDC"):
+                return False
+            iface = self._iface()
+            if not iface:
+                return True
+            if int(self._read(self.sys / "class/net" / iface / "flags"), 16) & 1:
+                return False
+            return not any(row["ifname"] == iface and row.get("addr_info")
+                           for row in self._addresses())
+        return (self.gadget.exists() and self._read(self.gadget / "UDC") == self.controller.name
+                and self._gadget_matches() and self._network_ready())
+
+    def ensure(self, target):
+        if target not in ("host", "peripheral"):
+            raise USBError("Invalid role")
+        self.deadline = time.monotonic() + 20
+        try:
+            self._preflight()
+            changed = self._set_role(target)
+            if target == "host":
+                self._destroy_function()
+            else:
+                self._prepare_gadget()
+                self._prepare_network()
+            if not changed:
+                self._verify_role(target)
+            LOG.info("Local USB prepared: role=%s speed=%s address=%s", target,
+                     self.cfg.max_speed if target == "peripheral" else "host-default",
+                     self.cfg.ipv4 if target == "peripheral" else "none")
+        finally:
+            self.deadline = 0.0
+
+
+class Follower:
+    """Read-only MCU follower; Linux preparation can lag the physical USB switch."""
+    def __init__(self, bus, usb):
+        self.bus, self.usb = bus, usb
+        self.last_snapshot = None
+        self.last_health = -100.0
+
+    def step(self):
+        try:
+            snapshot = self.bus.read()
+        except (OSError, USBError):
+            # A request or MCU reset may have occurred while reads were unavailable.
+            self.last_snapshot = None
+            raise
+        observed = (snapshot.state, snapshot.actual, snapshot.target)
+        changed = observed != self.last_snapshot
+        self.last_snapshot = observed
+        role = snapshot.desired_role
+        if role is None:
+            return
+        now = time.monotonic()
+        if not changed and now - self.last_health < 5:
+            return
+        self.last_health = now
+        try:
+            if not self.usb.is_ready(role):
+                LOG.info("Preparing MCU target=%s (state=%d actual=%d)", role,
+                         snapshot.state, snapshot.actual)
+                self.usb.ensure(role)
+        except PendingCommand:
+            raise
+        except (USBError, OSError, subprocess.TimeoutExpired) as error:
+            LOG.error("USB preparation failed: %s", error)
+        # MCU switching never waits for us. The next iteration reads its latest target.
+
+
+def wait_for_firmware(bus):
+    """Remain read-only while the user flashes the matching MCU APP."""
+    last_message = None
+    while True:
+        try:
+            return bus.read()
+        except (USBError, OSError) as error:
+            message = str(error)
+            if message != last_message:
+                LOG.warning("Waiting for compatible MCU firmware; USB untouched: %s", message)
+                last_message = message
+            time.sleep(1)
+
+
+def main():
+    import fcntl
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    if os.geteuid() != 0:
+        LOG.error("Root privileges are required")
+        return 78
+    lock = open("/run/lock/pwnagotchihat-usb.lock", "a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        LOG.error("Another USB daemon is already running")
+        lock.close()
+        return 78
+    bus = None
+    worker = None
+    def stop(signum, frame):
+        raise StopRequested()
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    try:
+        cfg = Config.load("/etc/pwnagotchihat-usb.conf")
+        bus = MCUBus()
+        state = wait_for_firmware(bus)  # No USB changes before compatible firmware is present.
+        usb = LinuxUSB(cfg)
+        usb._preflight()
+        worker = Follower(bus, usb)
+        LOG.info("Started: controller=%s protocol=%d; MCU switches independently",
+                 usb.controller.name, state.protocol)
+        last_read_error = 0.0
+        while True:
+            try:
+                worker.step()
+            except UnsupportedFirmware:
+                raise
+            except (OSError, USBError) as error:
+                if isinstance(error, PendingCommand):
+                    raise
+                if time.monotonic() - last_read_error > 5:
+                    LOG.error("MCU read failed, no new operation: %s", error)
+                    last_read_error = time.monotonic()
+            time.sleep(0.2)
+    except StopRequested:
+        LOG.info("Stopped; stable USB configuration retained")
+        return 0
+    except (UnsupportedFirmware, USBError, OSError, ValueError) as error:
+        LOG.error("Stopped before further USB changes: %s", error)
+        return 78
+    finally:
+        if bus:
+            bus.close()
+        lock.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

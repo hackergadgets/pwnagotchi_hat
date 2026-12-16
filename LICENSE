@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 hackergadgets
+Copyright (c) 2026 HackerGadgets
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+Scope Notice:
+This MIT License applies strictly to the open-source Pwnagotchi plugin,
+installation scripts, standalone button-shutdown listener, device tree overlay
+source, configuration helpers, and user documentation published in this
+repository. The Linux kernel btusb driver patch and prebuilt module under
+scripts/mt7921-bt-fix/ are licensed under GPL-2.0. Hardware schematics, PCB
+layouts, and MCU firmware source code are closed-source and not licensed under
+this MIT License. Precompiled MCU firmware binaries and flashing utilities in
+IAP/ and GitHub Releases are provided solely for updating official Pwnagotchi
+HAT hardware.

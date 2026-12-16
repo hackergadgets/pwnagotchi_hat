@@ -1,0 +1,2 @@
+# Stable GPS alias for the onboard CH340 GPS adapter.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="pwnagotchi-gps", MODE="0660", GROUP="dialout"

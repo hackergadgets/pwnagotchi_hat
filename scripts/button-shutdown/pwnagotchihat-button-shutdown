@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Standalone systemd daemon for Pwnagotchi HAT PWR-button graceful shutdown.
+
+Polls the HAT MCU I2C register 0x09 (BTN_SHUTDOWN_EVENT_REG) without claiming
+GPIO22, so it coexists cleanly with the Pwnagotchi HAT plugin (which owns the
+GPIO22 interrupt for battery/USB updates) and continues working even when the
+pwnagotchi service is stopped.
+
+Also provides --get-delay / --set-delay N to read or persist the MCU shutdown
+delay (register 0x14, saved in MCU flash, default 8 seconds).
+"""
+import argparse
+import logging
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+
+DEFAULT_I2C_BUS = 1
+DEFAULT_I2C_ADDR = 0x50
+HAT_SIGNATURE_REG = 0x08
+HAT_SIGNATURE = 0x6C
+BTN_SHUTDOWN_EVENT_REG = 0x09
+SHUTDOWN_DELAY_REG = 0x14
+INT_FLAG_REG = 0x15
+DEFAULT_POLL_INTERVAL = 0.5
+DEFAULT_CONFIG_PATH = Path("/etc/pwnagotchihat-shutdown.conf")
+
+_stop_requested = False
+
+
+def _open_smbus(bus_num: int):
+    try:
+        from smbus2 import SMBus
+        return SMBus(bus_num)
+    except ImportError:
+        import smbus
+        return smbus.SMBus(bus_num)
+
+
+def load_conf(path: Path) -> dict:
+    cfg = {
+        "I2C_BUS": DEFAULT_I2C_BUS,
+        "I2C_ADDR": DEFAULT_I2C_ADDR,
+        "POLL_INTERVAL": DEFAULT_POLL_INTERVAL,
+        "SHUTDOWN_DELAY": None,
+    }
+    if not path.is_file():
+        return cfg
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line or "=" not in line:
+            continue
+        key, val = (part.strip() for part in line.split("=", 1))
+        if not val:
+            continue
+        try:
+            if key == "I2C_BUS":
+                cfg["I2C_BUS"] = int(val, 0)
+            elif key == "I2C_ADDR":
+                cfg["I2C_ADDR"] = int(val, 0)
+            elif key == "POLL_INTERVAL":
+                parsed = float(val)
+                if 0.1 <= parsed <= 5.0:
+                    cfg["POLL_INTERVAL"] = parsed
+            elif key == "SHUTDOWN_DELAY":
+                parsed = int(val, 0)
+                if 0 <= parsed <= 255:
+                    cfg["SHUTDOWN_DELAY"] = parsed
+        except ValueError:
+            logging.warning("Ignoring invalid config entry: %s=%s", key, val)
+    return cfg
+
+
+def _verify_hat(bus, addr: int) -> bool:
+    return bus.read_byte_data(addr, HAT_SIGNATURE_REG) == HAT_SIGNATURE
+
+
+def get_delay(bus_num: int, addr: int) -> int:
+    bus = _open_smbus(bus_num)
+    try:
+        if not _verify_hat(bus, addr):
+            raise RuntimeError(f"HAT signature mismatch at I2C 0x{addr:02x}")
+        return int(bus.read_byte_data(addr, SHUTDOWN_DELAY_REG))
+    finally:
+        bus.close()
+
+
+def set_delay(bus_num: int, addr: int, delay_seconds: int) -> int:
+    if not 0 <= delay_seconds <= 255:
+        raise ValueError("delay must be an integer from 0 to 255 seconds")
+    bus = _open_smbus(bus_num)
+    try:
+        if not _verify_hat(bus, addr):
+            raise RuntimeError(f"HAT signature mismatch at I2C 0x{addr:02x}")
+        bus.write_byte_data(addr, SHUTDOWN_DELAY_REG, delay_seconds)
+        time.sleep(0.25)  # Allow MCU main loop debounce to persist to flash.
+        return int(bus.read_byte_data(addr, SHUTDOWN_DELAY_REG))
+    finally:
+        bus.close()
+
+
+def trigger_linux_poweroff(dry_run: bool = False) -> None:
+    if dry_run:
+        logging.warning("[DRY-RUN] Would execute system poweroff now")
+        return
+    if shutil.which("systemctl"):
+        cmd = ["systemctl", "poweroff"]
+    elif shutil.which("shutdown"):
+        cmd = ["shutdown", "-h", "now"]
+    else:
+        cmd = ["halt", "-p"]
+    logging.warning("Executing Linux graceful shutdown: %s", " ".join(cmd))
+    subprocess.run(cmd, check=False)
+
+
+def _handle_signal(signum, _frame):
+    global _stop_requested
+    _stop_requested = True
+    logging.info("Received signal %s; exiting", signum)
+
+
+def run_daemon(
+    bus_num: int,
+    addr: int,
+    poll_interval: float,
+    configured_delay,
+    *,
+    dry_run: bool = False,
+    bus_factory=_open_smbus,
+    poweroff_fn=trigger_linux_poweroff,
+    sleep_fn=time.sleep,
+    max_iterations=None,
+) -> int:
+    hat_verified = False
+    delay_synced = configured_delay is None
+    bus = None
+    iterations = 0
+    backoff = poll_interval
+
+    try:
+        while not _stop_requested:
+            if max_iterations is not None and iterations >= max_iterations:
+                break
+            iterations += 1
+            try:
+                if bus is None:
+                    bus = bus_factory(bus_num)
+                if not hat_verified:
+                    if not _verify_hat(bus, addr):
+                        backoff = min(backoff * 2.0, 5.0)
+                        sleep_fn(backoff)
+                        continue
+                    hat_verified = True
+                    backoff = poll_interval
+                    logging.info("Detected Pwnagotchi HAT at i2c-%d 0x%02x", bus_num, addr)
+                if not delay_synced:
+                    current = int(bus.read_byte_data(addr, SHUTDOWN_DELAY_REG))
+                    if current != configured_delay:
+                        bus.write_byte_data(addr, SHUTDOWN_DELAY_REG, configured_delay)
+                        logging.info(
+                            "Synced configured button shutdown delay to MCU: %ds",
+                            configured_delay,
+                        )
+                    delay_synced = True
+
+                event = int(bus.read_byte_data(addr, BTN_SHUTDOWN_EVENT_REG))
+                if event == 1:
+                    delay_s = 0
+                    try:
+                        delay_s = int(bus.read_byte_data(addr, SHUTDOWN_DELAY_REG))
+                    except Exception:
+                        pass
+                    logging.warning(
+                        "HAT PWR button shutdown event detected (0x09=1, MCU delay=%ds); "
+                        "acknowledging INT and shutting down Linux",
+                        delay_s,
+                    )
+                    try:
+                        bus.write_byte_data(addr, INT_FLAG_REG, 0x00)
+                    except Exception as ack_err:
+                        logging.warning("INT ACK failed (continuing shutdown): %s", ack_err)
+                    poweroff_fn(dry_run=dry_run)
+                    return 0
+            except Exception as err:
+                hat_verified = False
+                if bus is not None:
+                    try:
+                        bus.close()
+                    except Exception:
+                        pass
+                    bus = None
+                logging.debug("I2C poll error (retrying): %s", err)
+                backoff = min(max(backoff, poll_interval) * 2.0, 5.0)
+                sleep_fn(backoff)
+                continue
+
+            sleep_fn(poll_interval)
+    finally:
+        if bus is not None:
+            try:
+                bus.close()
+            except Exception:
+                pass
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
+    parser.add_argument("--bus", type=int, default=None, help="Override I2C bus number")
+    parser.add_argument("--addr", type=lambda v: int(v, 0), default=None, help="Override I2C address")
+    parser.add_argument("--poll-interval", type=float, default=None, help="Poll interval in seconds")
+    parser.add_argument("--get-delay", action="store_true", help="Read current MCU shutdown delay (0x14)")
+    parser.add_argument("--set-delay", type=int, default=None, help="Set & persist MCU shutdown delay (0..255s)")
+    parser.add_argument("--dry-run", action="store_true", help="Log shutdown without powering off")
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [pwnagotchihat-button-shutdown] %(levelname)s: %(message)s",
+    )
+
+    cfg = load_conf(args.config)
+    bus_num = args.bus if args.bus is not None else cfg["I2C_BUS"]
+    addr = args.addr if args.addr is not None else cfg["I2C_ADDR"]
+    poll_interval = args.poll_interval if args.poll_interval is not None else cfg["POLL_INTERVAL"]
+
+    if args.get_delay:
+        print(get_delay(bus_num, addr))
+        return 0
+    if args.set_delay is not None:
+        actual = set_delay(bus_num, addr, args.set_delay)
+        print(f"MCU shutdown delay saved to flash: {actual}s")
+        return 0
+
+    signal.signal(signal.SIGTERM, _handle_signal)
+    signal.signal(signal.SIGINT, _handle_signal)
+    return run_daemon(
+        bus_num,
+        addr,
+        poll_interval,
+        cfg["SHUTDOWN_DELAY"],
+        dry_run=args.dry_run,
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

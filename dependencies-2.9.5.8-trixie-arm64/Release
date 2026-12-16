@@ -1,0 +1,10 @@
+Origin: PwnagotchiHat
+Label: PwnagotchiHat offline ARM64 dependencies
+Suite: trixie-hat-offline
+Codename: trixie-hat-offline
+Architectures: arm64 all
+Description: Local HAT dependency repository
+Date: Mon, 02 Nov 2026 04:54:22 +0000
+SHA256:
+ 00c95ab38b836ac3259b1ac4d2404adda6bd529ee7121e6741d6625faf59a319 88816 Packages
+ fe111a8e354c345eebe576b2d8fbd81ddf86a4a98ed2b25879c4057510201275 25961 Packages.gz

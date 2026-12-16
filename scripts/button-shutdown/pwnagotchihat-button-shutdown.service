@@ -1,0 +1,12 @@
+[Unit]
+Description=Pwnagotchi HAT PWR-Button Graceful Shutdown Listener
+After=local-fs.target systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/pwnagotchihat-button-shutdown
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

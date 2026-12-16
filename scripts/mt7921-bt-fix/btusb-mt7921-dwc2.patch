@@ -1,0 +1,82 @@
+--- a/btusb.c
++++ b/btusb.c
+@@ -1469,9 +1469,11 @@
+ 	if (!urb)
+ 		return -ENOMEM;
+ 
+-	if (le16_to_cpu(data->udev->descriptor.idVendor)  == 0x0a12 &&
+-	    le16_to_cpu(data->udev->descriptor.idProduct) == 0x0001)
+-		/* Fake CSR devices don't seem to support sort-transter */
++	if ((le16_to_cpu(data->udev->descriptor.idVendor)  == 0x0a12 &&
++	     le16_to_cpu(data->udev->descriptor.idProduct) == 0x0001) ||
++	    (le16_to_cpu(data->udev->descriptor.idVendor)  == 0x0e8d &&
++	     le16_to_cpu(data->udev->descriptor.idProduct) == 0x7961))
++		/* Single wMaxPacketSize intr URB avoids dwc2 short-transfer stalls */
+ 		size = le16_to_cpu(data->intr_ep->wMaxPacketSize);
+ 	else
+ 		/* Use maximum HCI Event size so the USB stack handles
+@@ -1485,10 +1487,16 @@
+ 		return -ENOMEM;
+ 	}
+ 
++	int intr_interval = data->intr_ep->bInterval;
++
++	if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0e8d &&
++	    le16_to_cpu(data->udev->descriptor.idProduct) == 0x7961)
++		intr_interval = max_t(int, intr_interval, 4);
++
+ 	pipe = usb_rcvintpipe(data->udev, data->intr_ep->bEndpointAddress);
+ 
+ 	usb_fill_int_urb(urb, data->udev, pipe, buf, size,
+-			 btusb_intr_complete, hdev, data->intr_ep->bInterval);
++			 btusb_intr_complete, hdev, intr_interval);
+ 
+ 	urb->transfer_flags |= URB_FREE_BUFFER;
+ 
+@@ -2871,8 +2879,10 @@
+ 	btmtk_data->ctrl_anchor = &data->ctrl_anchor;
+ 	btmtk_data->reset_sync = btusb_mtk_reset;
+ 
+-	/* Claim ISO data interface and endpoint */
+-	if (!test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
++	/* Claim ISO data interface and endpoint (skip on 0e8d:7961 for dwc2 stability) */
++	if (!(le16_to_cpu(data->udev->descriptor.idVendor) == 0x0e8d &&
++	      le16_to_cpu(data->udev->descriptor.idProduct) == 0x7961) &&
++	    !test_bit(BTMTK_ISOPKT_OVER_INTR, &btmtk_data->flags)) {
+ 		btmtk_data->isopkt_intf = usb_ifnum_to_if(data->udev, MTK_ISO_IFNUM);
+ 		btusb_mtk_claim_iso_intf(data);
+ 	}
+@@ -4009,6 +4019,7 @@
+ static int btusb_probe(struct usb_interface *intf,
+ 		       const struct usb_device_id *id)
+ {
++	struct usb_device *udev = interface_to_usbdev(intf);
+ 	struct usb_endpoint_descriptor *ep_desc;
+ 	struct gpio_desc *reset_gpio;
+ 	struct btusb_data *data;
+@@ -4037,7 +4048,6 @@
+ 		return -ENODEV;
+ 
+ 	if (id->driver_info & BTUSB_ATH3012) {
+-		struct usb_device *udev = interface_to_usbdev(intf);
+ 
+ 		/* Old firmware would otherwise let ath3k driver load
+ 		 * patch and sysconfig files
+@@ -4060,6 +4070,10 @@
+ 		}
+ 
+ 		if (!data->bulk_tx_ep && usb_endpoint_is_bulk_out(ep_desc)) {
++			if (le16_to_cpu(udev->descriptor.idVendor) == 0x0e8d &&
++			    le16_to_cpu(udev->descriptor.idProduct) == 0x7961 &&
++			    ep_desc->bEndpointAddress == 0x01)
++				continue;
+ 			data->bulk_tx_ep = ep_desc;
+ 			continue;
+ 		}
+@@ -4671,5 +4685,5 @@
+ 
+ MODULE_AUTHOR("Marcel Holtmann <marcel@holtmann.org>");
+ MODULE_DESCRIPTION("Generic Bluetooth USB driver ver " VERSION);
+-MODULE_VERSION(VERSION);
++MODULE_VERSION(VERSION "-mt7921-dwc2");
+ MODULE_LICENSE("GPL");

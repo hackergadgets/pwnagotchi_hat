@@ -1,0 +1,2345 @@
+Package: adduser
+Version: 3.152
+Installed-Size: 428
+Maintainer: Debian Adduser Developers <adduser@packages.debian.org>
+Architecture: all
+Depends: passwd (>= 1:4.17.2-5)
+Suggests: liblocale-gettext-perl, perl, cron, quota
+Description: add and remove users and groups
+Multi-Arch: foreign
+Description-md5: a5681e7bad8d90695043c6eab9784701
+Tag: admin::user-management, implemented-in::perl, interface::commandline,
+ role::program, scope::utility, suite::debian
+Section: admin
+Priority: important
+Filename: pool/adduser_3.152_all.deb
+Size: 190932
+MD5sum: 3e2aa9bed1bdede835f08a225c5de673
+SHA256: e50984d2e1ef6300e3fd51303839842189a077b10cb5cadff1923df10c61c493
+
+
+Package: base-passwd
+Version: 3.6.7
+Essential: yes
+Installed-Size: 300
+Maintainer: Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>
+Architecture: arm64
+Replaces: base
+Depends: libc6 (>= 2.34), libdebconfclient0 (>= 0.145), libselinux1 (>= 3.1~)
+Recommends: debconf (>= 0.5) | debconf-2.0
+Description: Debian base system master password and group files
+Multi-Arch: foreign
+Description-md5: aad0cc52ee72b2469af5552851e49f03
+Tag: admin::configuring, admin::user-management, implemented-in::c,
+ interface::commandline, role::app-data, role::program, scope::utility,
+ security::authentication, suite::debian, use::login
+Section: admin
+Priority: required
+Filename: pool/base-passwd_3.6.7_arm64.deb
+Size: 53392
+MD5sum: 9b35ab2d7a45da0956167a0fc50df61d
+SHA256: c5755fd2cbf76961a1230e708b6bfc12c5400b57f3cd8a255675e9aa11d85848
+
+
+Package: debconf
+Version: 1.5.91
+Installed-Size: 497
+Maintainer: Debconf Developers <debconf-devel@lists.alioth.debian.org>
+Architecture: all
+Replaces: debconf-tiny
+Provides: debconf-2.0
+Recommends: apt (>= 2.9.11~) | apt-utils, debconf-i18n
+Suggests: debconf-doc, debconf-kde-helper, debconf-utils, libgtk3-perl, libnet-ldap-perl, libterm-readline-gnu-perl, perl, whiptail | dialog
+Conflicts: debconf-tiny, whiptail-utf8 (<= 0.50.17-13)
+Description: Debian configuration management system
+Multi-Arch: foreign
+Description-md5: 85b82bf406dfc9a635114f44ab7fb66d
+Tag: admin::configuring, implemented-in::perl, interface::commandline,
+ interface::graphical, interface::text-mode, interface::x11,
+ role::program, scope::utility, suite::debian, uitoolkit::TODO,
+ uitoolkit::gtk, uitoolkit::ncurses, uitoolkit::qt, use::configuring,
+ x11::application
+Section: admin
+Priority: required
+Filename: pool/debconf_1.5.91_all.deb
+Size: 121088
+MD5sum: 19f464db8fc065dfbca92198ee28f058
+SHA256: 1ddc7e6c5925f748eefb7ca811d98e049f18c158bb21fbc7e122262ce6011e49
+
+
+Package: device-tree-compiler
+Source: device-tree-compiler (1.7.2-2)
+Version: 1.7.2-2+b1
+Installed-Size: 712
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.34), libfdt1 (>= 1.7.2), libyaml-0-2
+Description: Device Tree Compiler for Flat Device Trees
+Multi-Arch: foreign
+Homepage: https://git.kernel.org/cgit/utils/dtc/dtc.git
+Description-md5: c14bd2aee94155eab7033dce0d089d26
+Tag: admin::boot, implemented-in::c, role::program
+Section: devel
+Priority: optional
+Filename: pool/device-tree-compiler_1.7.2-2+b1_arm64.deb
+Size: 225580
+MD5sum: bfb69d4918e70b1b61619adf7594c153
+SHA256: 231b254d0233ea3e613fdfcd9a866cd80cab80c270143de9191ac4064a9058ed
+
+
+Package: dpkg
+Version: 1.22.22
+Essential: yes
+Installed-Size: 6906
+Maintainer: Dpkg Developers <debian-dpkg@lists.debian.org>
+Architecture: arm64
+Depends: tar (>= 1.28-1)
+Pre-Depends: libbz2-1.0, libc6 (>= 2.38), liblzma5 (>= 5.4.0), libmd0 (>= 0.0.0), libselinux1 (>= 3.1~), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Suggests: apt, debsig-verify
+Breaks: libapt-pkg5.0 (<< 1.7~b), lsb-base (<< 10.2019031300)
+Description: Debian package management system
+Multi-Arch: foreign
+Homepage: https://wiki.debian.org/Teams/Dpkg
+Description-md5: 2f156c6a30cc39895ad3487111e8c190
+Tag: admin::package-management, devel::lang:perl, devel::library,
+ implemented-in::c, implemented-in::perl, interface::commandline,
+ role::devel-lib, role::program, scope::utility, suite::debian,
+ use::configuring, works-with::software:package
+Section: admin
+Priority: required
+Filename: pool/dpkg_1.22.22_arm64.deb
+Size: 1521436
+MD5sum: 09b02099c61772a7d65133be22743b38
+SHA256: 1142468e57f69e13d174f517dff739508c61ee97d81c182c120cd6b281d8cdfa
+
+
+Package: gcc-14-base
+Source: gcc-14
+Version: 14.2.0-19
+Installed-Size: 112
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Architecture: arm64
+Breaks: gnat (<< 7)
+Description: GCC, the GNU Compiler Collection (base package)
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description-md5: b6e93638a6d08ea7a18929d7cf078e5d
+Section: libs
+Priority: optional
+Filename: pool/gcc-14-base_14.2.0-19_arm64.deb
+Size: 49444
+MD5sum: 997abac31f8022d31dcda6d27ab7aa1e
+SHA256: 34ee90679b018c0e64234747a4c4c0ae6b7f63541115037465a8627c2dfbc594
+
+
+Package: i2c-tools
+Version: 4.4-2
+Installed-Size: 520
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Architecture: arm64
+Depends: adduser, udev, perl:any, libc6 (>= 2.34), libi2c0 (>= 4.0)
+Recommends: read-edid
+Suggests: libi2c-dev, python3-smbus
+Description: heterogeneous set of I2C tools for Linux
+Homepage: https://www.kernel.org/pub/software/utils/i2c-tools/
+Description-md5: 675f45359e19feae2eb165a5b0b5bdd7
+Tag: hardware::detection, role::program, scope::utility
+Section: utils
+Priority: optional
+Filename: pool/i2c-tools_4.4-2_arm64.deb
+Size: 78840
+MD5sum: da8f4ed1cf08a83101d6324966021bf7
+SHA256: 3123635e7da9c00d96daa24be09fda90c2f8e571702e4b515a910ee27b43d062
+
+
+Package: iproute2
+Version: 6.15.0-1
+Installed-Size: 4208
+Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+Architecture: arm64
+Replaces: iproute2-doc
+Provides: arpd
+Depends: debconf (>= 0.5) | debconf-2.0, libbpf1 (>= 1:0.6.0), libc6 (>= 2.38), libcap2 (>= 1:2.10), libdb5.3t64, libelf1t64 (>= 0.131), libmnl0 (>= 1.0.3-4~), libselinux1 (>= 3.1~), libtirpc3t64 (>= 1.0.2), libxtables12 (>= 1.6.0+snapshot20161117), libcap2-bin
+Suggests: python3:any
+Conflicts: arpd
+Breaks: iproute2-doc
+Description: networking and traffic control tools
+Multi-Arch: foreign
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+Description-md5: d10cc46ca4a9e5489b7d2c879fcfba17
+Tag: admin::configuring, implemented-in::c, interface::commandline,
+ network::configuration, role::program, scope::utility, use::routing,
+ works-with::network-traffic
+Section: net
+Priority: important
+Filename: pool/iproute2_6.15.0-1_arm64.deb
+Size: 1049804
+MD5sum: bebc7292a873ded6c0838cd9e8d27cac
+SHA256: 6750637e683afeef92690c7a136bace6c277066d644aa0da0adc08e2d6785af6
+
+
+Package: kmod
+Version: 34.2-2
+Installed-Size: 279
+Maintainer: Marco d'Itri <md@linux.it>
+Architecture: arm64
+Replaces: bash-completion (<< 1:2.16.0-1)
+Depends: libc6 (>= 2.38), libssl3t64 (>= 3.0.0), libkmod2 (= 34.2-2)
+Breaks: bash-completion (<< 1:2.16.0-1)
+Description: tools for managing Linux kernel modules
+Multi-Arch: foreign
+Description-md5: 0cd8f9566ff621a593309a12fd64999f
+Tag: admin::kernel, devel::lang:c, implemented-in::c, role::program
+Section: admin
+Priority: important
+Filename: pool/kmod_34.2-2_arm64.deb
+Size: 90272
+MD5sum: d1df4242c689cfebde9dc332b9404fb9
+SHA256: fd7300fcb8b93cc5f77aa439ee539ceb8050f5cf1d22d86e85179d04f7de5b6f
+
+
+Package: libacl1
+Source: acl (2.3.2-2)
+Version: 2.3.2-2+b1
+Installed-Size: 102
+Maintainer: Guillem Jover <guillem@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: access control list - shared library
+Multi-Arch: same
+Homepage: https://savannah.nongnu.org/projects/acl/
+Description-md5: 819a4a0833dcbd5db23e4a5fd341c3aa
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libacl1_2.3.2-2+b1_arm64.deb
+Size: 32216
+MD5sum: cda23fa6ffee4760f7d58f926761f079
+SHA256: 10b2399169e42e6d8db55944116cb2ed61caab997cf700acb83de0b0668e5721
+
+
+Package: libapparmor1
+Source: apparmor
+Version: 4.1.0-1
+Installed-Size: 163
+Maintainer: Debian AppArmor Team <pkg-apparmor-team@lists.alioth.debian.org>
+Architecture: arm64
+Replaces: libapparmor-perl (<< 3.0.3-3)
+Depends: libc6 (>= 2.38)
+Breaks: libapparmor-perl (<< 3.0.3-3)
+Description: changehat AppArmor library
+Multi-Arch: same
+Homepage: https://apparmor.net/
+Description-md5: f5c1acf1bc73c3aa32ae8c2037c1d85a
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libapparmor1_4.1.0-1_arm64.deb
+Size: 42936
+MD5sum: 143363ee2ffe7ce78c2183a286f7ea50
+SHA256: 6e5ec85de21bd5f489327e6d2c85c2825e82ff6f4581dc936704d022a1f164af
+
+
+Package: libattr1
+Source: attr
+Version: 1:2.5.2-3
+Installed-Size: 100
+Maintainer: Guillem Jover <guillem@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: extended attribute handling - shared library
+Multi-Arch: same
+Homepage: https://savannah.nongnu.org/projects/attr/
+Description-md5: d4aef101ff5430158eae72e808000f6c
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libattr1_2.5.2-3_arm64.deb
+Size: 22664
+MD5sum: cb81884bbd25294d8a1404dcacda8a80
+SHA256: 25057d7bfba969a76cdf18ae88ce7ff6e664520726ddf02cdde97c03d5e9a43c
+
+
+Package: libaudit-common
+Source: audit
+Version: 1:4.0.2-2+deb13u1
+Installed-Size: 25
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Architecture: all
+Description: Dynamic library for security auditing - common files
+Multi-Arch: foreign
+Homepage: https://people.redhat.com/sgrubb/audit/
+Description-md5: f1e698fe58902299a06c8f79f079ac9a
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libaudit-common_4.0.2-2+deb13u1_all.deb
+Size: 12812
+MD5sum: 1b9fe3a7575e5c8d76e58dad50fd6628
+SHA256: b9d32e5ff04fd747aacb7d6b3ebbbbf734ddefb2f1695f0b1b2a4b5e51b1052e
+
+
+Package: libaudit1
+Source: audit
+Version: 1:4.0.2-2+deb13u1
+Installed-Size: 222
+Maintainer: Laurent Bigonville <bigon@debian.org>
+Architecture: arm64
+Depends: libaudit-common (>= 1:4.0.2-2+deb13u1), libc6 (>= 2.38), libcap-ng0 (>= 0.7.9)
+Description: Dynamic library for security auditing
+Multi-Arch: same
+Homepage: https://people.redhat.com/sgrubb/audit/
+Description-md5: ec521af3cbcca51c5a26a117f114a9b5
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libaudit1_4.0.2-2+deb13u1_arm64.deb
+Size: 56900
+MD5sum: 0cfdda2736e9b21644223953f4540861
+SHA256: 3472a1d77e36832ea0bb6509153c721ffc46a96aa0bc25073e7b95571df16196
+
+
+Package: libblkid1
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 518
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: block device ID library
+Multi-Arch: same
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: a511054d3223ae05280eebc8f3e2c80e
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libblkid1_2.41.5-0+deb13u1_arm64.deb
+Size: 166472
+MD5sum: 4078916acca9a16946b28f7e10e66b1f
+SHA256: d7d122b4c7a0a8ae6135a1687c9c4ce80a88f9e498c01998f634dd32caab9016
+
+
+Package: libbpf1
+Source: libbpf (1.5.0-3)
+Version: 1:1.5.0-3
+Installed-Size: 488
+Maintainer: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libelf1t64 (>= 0.144), zlib1g (>= 1:1.2.3.3)
+Description: eBPF helper library (shared library)
+Multi-Arch: same
+Description-md5: 9e65db5c450ca9fddd236083a364e366
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libbpf1_1.5.0-3_arm64.deb
+Size: 158596
+MD5sum: 2830324cd94d82b638bc45229c6c0bd7
+SHA256: 1ca7f600fb8e723a41d6b8220370a6e441f91a1ac513cd59cfeaf4eb2f5136ec
+
+
+Package: libbsd0
+Source: libbsd
+Version: 0.12.2-2
+Installed-Size: 262
+Maintainer: Guillem Jover <guillem@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libmd0 (>= 1.0.3-2)
+Description: utility functions from BSD systems - shared library
+Multi-Arch: same
+Homepage: https://libbsd.freedesktop.org/
+Description-md5: 85853962ecf54d2af43ee57974a0c0ed
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libbsd0_0.12.2-2_arm64.deb
+Size: 128944
+MD5sum: a12346422b7e5f978fd40af79e8e80ca
+SHA256: 6827c1b3ad8dcbf3478803f9150359433e3376a3bde01c4503888a22eb3924e3
+
+
+Package: libbz2-1.0
+Source: bzip2
+Version: 1.0.8-6
+Installed-Size: 92
+Maintainer: Anibal Monsalve Salazar <anibal@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: high-quality block-sorting file compressor library - runtime
+Multi-Arch: same
+Homepage: https://sourceware.org/bzip2/
+Description-md5: 88cb63f2e4d8cedcf07307314fc3c3d3
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libbz2-1.0_1.0.8-6_arm64.deb
+Size: 37772
+MD5sum: 86ba0d08aa1c87b5ee5dc455b72b5c8d
+SHA256: 3537fe4fc577a60c8a9568873cd577db7ebc135eb8bb1825f18caf8972d9d2f2
+
+
+Package: libc6
+Source: glibc
+Version: 2.41-12+rpt1+deb13u4
+Architecture: arm64
+Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Installed-Size: 23769
+Depends: libgcc-s1
+Recommends: libidn2-0 (>= 2.0.5~)
+Suggests: glibc-doc, debconf | debconf-2.0, libc-l10n, locales, libnss-nis, libnss-nisplus
+Breaks: base-files (<< 13.3~), chrony (<< 4.2-3~), dhcpcd (<< 1:10.1.0-7~), fakechroot (<< 2.19-3.5), firefox (<< 91~), firefox-esr (<< 91~), gnumach-image-1.8-486 (<< 2:1.8+git20210923~), gnumach-image-1.8-486-dbg (<< 2:1.8+git20210923~), gnumach-image-1.8-xen-486 (<< 2:1.8+git20210923~), gnumach-image-1.8-xen-486-dbg (<< 2:1.8+git20210923~), hurd (<< 1:0.9.git20220301-2), libamdhip64-5 (<< 5.7.1-5+b1), libhiprtc-builtins5 (<< 5.7.1-5+b1), librccl1 (<< 5.4.3-3+b1), libswupdate0.1 (<< 2024.12.1+dfsg-1+b3), locales (<< 2.41), locales-all (<< 2.41), lua-swupdate (<< 2024.12.1+dfsg-1+b3), nscd (<< 2.41), pd-scaf (<< 1:0.14.1+darcs20180201-6+b4), postgresql-15-pllua (<< 1:2.0.12-4), postgresql-17-pllua (<< 1:2.0.12-3+b2), python3-iptables (<< 1.0.0-2), python3-mrgingham (<< 1.25-1), python3-onnxruntime (<< 1.20.1+dfsg-2~), sysvinit (<< 3.09-2~), sysvinit-core (<< 3.09-2~), tinydns (<< 1:1.05-14), uwsgi-plugin-pypy3 (<< 0.0.2+b1), valgrind (<< 1:3.19.0-1~)
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libc/libc.html
+Priority: optional
+Section: libs
+Filename: pool/libc6_2.41-12+rpt1+deb13u4_arm64.deb
+Size: 5178372
+SHA512: 7f169a2f5f12aef1d39736ef54486592907ff4f34607d6e8a04b58824fcd345b878403d7d9452be0e7ac251a10837c91d1a12ad503f75ff73ec924698bc64981
+SHA256: 5c5376fdd2d6a4c9927eb0d6fcfea232f64b8ab44103e65bb61f621e99d792e1
+SHA1: 2b0601e920d84be22b4452557b81d599dbe2ce4c
+MD5sum: 5fb2701849f96bcaf1380d86073b07e0
+Description: GNU C Library: Shared libraries
+ Contains the standard libraries that are used by nearly all programs on
+ the system. This package includes shared versions of the standard C library
+ and the standard math library, as well as many others.
+
+
+Package: libcap-ng0
+Source: libcap-ng (0.8.5-4)
+Version: 0.8.5-4+b1
+Installed-Size: 154
+Maintainer: Håvard F. Aasen <havard.f.aasen@pfft.no>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: alternate POSIX capabilities library
+Multi-Arch: same
+Homepage: https://people.redhat.com/sgrubb/libcap-ng
+Description-md5: 43e332337e845c9ae5422001e67a1209
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libcap-ng0_0.8.5-4+b1_arm64.deb
+Size: 17032
+MD5sum: b0e3467cb8ed52dff5aec010e641b5ce
+SHA256: eb6da83296e4710a8600c1426692ed9b9eadcab7ebd36dbabc2a562b5c1ab691
+
+
+Package: libcap2
+Source: libcap2 (1:2.75-10+deb13u1)
+Version: 1:2.75-10+deb13u1+b3
+Installed-Size: 160
+Maintainer: Christian Kastner <ckk@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: POSIX 1003.1e capabilities (library)
+Multi-Arch: same
+Homepage: https://sites.google.com/site/fullycapable/
+Description-md5: cd474c07928607f123b20712016d716e
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libcap2_2.75-10+deb13u1+b3_arm64.deb
+Size: 28568
+MD5sum: 1a23716abe7748d5f71388bb29a17bef
+SHA256: 863aa5b9cdf6f80010b48982d4639126b09a89eeef2c0c5c7be226297c811581
+
+
+Package: libcap2-bin
+Source: libcap2 (1:2.75-10+deb13u1)
+Version: 1:2.75-10+deb13u1+b3
+Installed-Size: 303
+Maintainer: Christian Kastner <ckk@debian.org>
+Architecture: arm64
+Replaces: libcap-bin
+Depends: libc6 (>= 2.38), libcap2 (>= 1:2.63)
+Recommends: libpam-cap
+Breaks: libcap-bin
+Description: POSIX 1003.1e capabilities (utilities)
+Multi-Arch: foreign
+Homepage: https://sites.google.com/site/fullycapable/
+Description-md5: f223f06c6e812dc45d4b21cbd8163d36
+Tag: admin::configuring, admin::filesystem, implemented-in::c,
+ interface::commandline, role::program, scope::utility,
+ use::configuring, works-with::file
+Section: utils
+Priority: optional
+Filename: pool/libcap2-bin_2.75-10+deb13u1+b3_arm64.deb
+Size: 35552
+MD5sum: dfd26f8251145c769e640d85d3997091
+SHA256: 13f824b9d3dd08aabfd3374c04b80da79f6be2cc94329d4fca3c098799662bcd
+
+
+Package: libcom-err2
+Source: e2fsprogs (1.47.2-3)
+Version: 1.47.2-3+b12
+Installed-Size: 112
+Maintainer: Theodore Y. Ts'o <tytso@mit.edu>
+Architecture: arm64
+Replaces: libcom-err2t64, libcomerr2 (<< 1.43.9-1~)
+Provides: libcom-err2t64 (= 1.47.2-3+b12), libcomerr2 (= 1.47.2-3+b12)
+Depends: libc6 (>= 2.38)
+Breaks: libcom-err2t64 (<< 1.47.0-2.4~exp1~), libcomerr2 (<< 1.43.9-1~)
+Description: common error description library
+Multi-Arch: same
+Homepage: http://e2fsprogs.sourceforge.net
+Description-md5: 5611f795c9947cfb9a2980a01506a1b9
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libcom-err2_1.47.2-3+b12_arm64.deb
+Size: 24932
+MD5sum: 9ee9202e225020b3dda755eb3c01bd05
+SHA256: 1acba7e14a17a3f4b8008454e1a75840a5cdff4259d3c1d369092d82089ea0d8
+
+
+Package: libcrypt1
+Source: libxcrypt
+Version: 1:4.4.38-1
+Installed-Size: 227
+Maintainer: Marco d'Itri <md@linux.it>
+Architecture: arm64
+Replaces: libc6 (<< 2.29-4)
+Depends: libc6 (>= 2.38)
+Conflicts: libpam0g (<< 1.4.0-10)
+Description: libcrypt shared library
+Multi-Arch: same
+Description-md5: deac8c9adc422e925bdaf6bffdd3e875
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libcrypt1_4.4.38-1_arm64.deb
+Size: 91760
+MD5sum: 9c8657cea389511f36165ba800722eeb
+SHA256: b9aaa808aa3812b3de3e54eb5dfb16762c1779db032604abef2354c02fdc29b8
+
+
+Package: libdb5.3t64
+Source: db5.3
+Version: 5.3.28+dfsg2-9
+Installed-Size: 1775
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: arm64
+Replaces: libdb5.3
+Provides: libdb5.3 (= 5.3.28+dfsg2-9)
+Depends: libc6 (>= 2.38)
+Breaks: libdb5.3 (<< 5.3.28+dfsg2-9)
+Description: Berkeley v5.3 Database Libraries [runtime]
+Multi-Arch: same
+Homepage: http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html
+Description-md5: 6cef0d1fc062f09a5c2c1209dc807be1
+Section: libs
+Priority: optional
+Filename: pool/libdb5.3t64_5.3.28+dfsg2-9_arm64.deb
+Size: 629132
+MD5sum: 4c79814db6ccb0d94f83060154a085e9
+SHA256: bfef56508d69fd3f940668f6abd0a466a362cabf63c4cc1c787cc58d28f6e92f
+
+
+Package: libdebconfclient0
+Source: cdebconf
+Version: 0.280
+Installed-Size: 90
+Maintainer: Debian Install System Team <debian-boot@lists.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: Debian Configuration Management System (C-implementation library)
+Multi-Arch: same
+Description-md5: b6846d950dc3d5d61a275932cc66b18d
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libdebconfclient0_0.280_arm64.deb
+Size: 10784
+MD5sum: c650e0f0d50d2cf4dc6e70212efa1cc1
+SHA256: 8c2976dc62d0f5133018ea62636105335f9b17da77adce7fed1ffb24e2533dba
+
+
+Package: libdtovl0
+Source: raspi-utils
+Version: 20260626-1
+Architecture: arm64
+Maintainer: Serge Schneider <serge@raspberrypi.com>
+Installed-Size: 88
+Depends: libc6 (>= 2.17), libfdt1 (>= 1.7.2)
+Breaks: libraspberrypi-dev, libraspberrypi-doc, libraspberrypi0
+Replaces: libraspberrypi-dev, libraspberrypi-doc, libraspberrypi0
+Multi-Arch: same
+Homepage: https://github.com/raspberrypi/utils
+Priority: optional
+Section: utils
+Filename: pool/libdtovl0_20260626-1_arm64.deb
+Size: 29976
+SHA512: 76a4212233bc1c9d965616a442f3481af8aac1981779f02cd2399c81568cf9c01ed5425f3e0ce6eb64eff800d50967247e397bfe68c16632c4139c92e8e4ce8a
+SHA256: 4b81f914be83ca68cba2da4d8d4d70bdfe3ee9b3006b7e049e86c46d29968225
+SHA1: 533e76c0900b76ec046f95c70d880804dd4dbe22
+MD5sum: 542500be78ffc21593be0121f75532ab
+Description: Library for manipulating Device Tree overlays
+ A development library providing an API for manipulating
+ device tree overlays
+ .
+ This library powers the dtmerge and dtoverlay utilities, providing
+ functions for loading, merging, and applying device tree overlays,
+ resolving fixups, handling parameters, and managing the device tree
+ blob structure.
+ .
+ This package contains the shared library.
+
+
+Package: libelf1t64
+Source: elfutils
+Version: 0.192-4
+Installed-Size: 1244
+Maintainer: Debian Elfutils Maintainers <debian-gcc@lists.debian.org>
+Architecture: arm64
+Replaces: libelf1
+Provides: libelf1 (= 0.192-4)
+Depends: libc6 (>= 2.38), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Breaks: libelf1 (<< 0.192-4)
+Description: library to read and write ELF files
+Multi-Arch: same
+Homepage: https://sourceware.org/elfutils/
+Description-md5: 0e9f703e8803a8baa9314c41c8b7ee96
+Section: libs
+Priority: optional
+Filename: pool/libelf1t64_0.192-4_arm64.deb
+Size: 189080
+MD5sum: a615a526a971d5ff78073b6bc4f5466a
+SHA256: 815b4265c7d6c89c5bbad456bdeed7af893da6912c9d16cf4c581001927c0e37
+
+
+Package: libexpat1
+Source: expat
+Version: 2.9.0-1~deb13u1
+Installed-Size: 451
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Architecture: arm64
+Description: XML parsing C library - runtime library
+Homepage: https://libexpat.github.io/
+Description-md5: 969a775adb36dbfb73b9d7ef67f13bd6
+Multi-Arch: same
+Pre-Depends: libc6 (>= 2.36)
+Section: libs
+Priority: optional
+Filename: pool/libexpat1_2.9.0-1~deb13u1_arm64.deb
+Size: 113920
+SHA256: d9e1c50fcdad079fe16d77f1578adcc763be1bf7f2da7fa8adca7010b0c84c83
+
+
+Package: libfdt1
+Source: device-tree-compiler (1.7.2-2)
+Version: 1.7.2-2+b1
+Installed-Size: 87
+Maintainer: Héctor Orón Martínez <zumbi@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: Flat Device Trees manipulation library
+Multi-Arch: same
+Homepage: https://git.kernel.org/cgit/utils/dtc/dtc.git
+Description-md5: f077c697bf6c3a18b07f993cec1cb219
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libfdt1_1.7.2-2+b1_arm64.deb
+Size: 20116
+MD5sum: be18ae48fc1d2710fcc9bdbd147042a3
+SHA256: 43b3435ff8d67a3cbd91f88bdeffcb147f7f5da61fba50cf004505f03025ae1e
+
+
+Package: libffi8
+Source: libffi
+Version: 3.4.8-2
+Installed-Size: 92
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Architecture: arm64
+Replaces: libffi8ubuntu1 (<< 3.4.2-1)
+Provides: libffi8ubuntu1 (= 3.4.8-2)
+Depends: libc6 (>= 2.34)
+Breaks: libffi8ubuntu1 (<< 3.4.2-1)
+Description: Foreign Function Interface library runtime
+Multi-Arch: same
+Homepage: https://sourceware.org/libffi/
+Description-md5: aa11fa9e12227fc9a1de7b2cb193c270
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libffi8_3.4.8-2_arm64.deb
+Size: 21260
+MD5sum: 0fac770fbf58db8b83f301e6aa4c1bd6
+SHA256: d84a783b818f2386627604e64b793eb4ac5bb9ea1ba321a194a1c9c82fe09a01
+
+
+Package: libgcc-s1
+Source: gcc-14
+Version: 14.2.0-19
+Installed-Size: 148
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Architecture: arm64
+Replaces: libgcc1 (<< 1:10)
+Provides: libgcc1 (= 1:14.2.0-19)
+Depends: gcc-14-base (= 14.2.0-19), libc6 (>= 2.35)
+Breaks: libgcc-7-dev (<< 7.5.0-4), libgcc-8-dev (<< 8.3.0-27), libgcc-9-dev (<< 9.2.1-26)
+Description: GCC support library
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description-md5: bbd60d723e97d8e06c04228ee4c76f10
+Important: yes
+Protected: yes
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libgcc-s1_14.2.0-19_arm64.deb
+Size: 54104
+MD5sum: 473debe834d7b77ff74483d6f3fdbd76
+SHA256: 1108bc87879833d6d9a145f22a4a15cddb34e065b4b5f4b97bee586adbac2851
+
+
+Package: libgdbm-compat4t64
+Source: gdbm
+Version: 1.24-2
+Installed-Size: 127
+Maintainer: Nicolas Mora <babelouest@debian.org>
+Architecture: arm64
+Replaces: libgdbm-compat4
+Provides: libgdbm-compat4 (= 1.24-2)
+Depends: libc6 (>= 2.33), libgdbm6t64 (>= 1.16)
+Breaks: libgdbm-compat4 (<< 1.24-2)
+Description: GNU dbm database routines (legacy support runtime version)
+Multi-Arch: same
+Homepage: https://gnu.org/software/gdbm
+Description-md5: e4fe19564d8e4459b9cd2705308cc2a0
+Section: libs
+Priority: optional
+Filename: pool/libgdbm-compat4t64_1.24-2_arm64.deb
+Size: 50320
+MD5sum: fe7bfb01f23565b679a60eb42bedbe40
+SHA256: 266b9a9e8d1ecc4393ebd29bec7e7c0fe1505b1d8755033af9e15df161316627
+
+
+Package: libgdbm6t64
+Source: gdbm
+Version: 1.24-2
+Installed-Size: 194
+Maintainer: Nicolas Mora <babelouest@debian.org>
+Architecture: arm64
+Replaces: libgdbm6
+Provides: libgdbm6 (= 1.24-2)
+Depends: libc6 (>= 2.34)
+Suggests: gdbm-l10n (= 1.24-2)
+Breaks: libgdbm6 (<< 1.24-2)
+Description: GNU dbm database routines (runtime version)
+Multi-Arch: same
+Homepage: https://gnu.org/software/gdbm
+Description-md5: 24b8412dee6fcbfee343c973abac1e5a
+Section: libs
+Priority: optional
+Filename: pool/libgdbm6t64_1.24-2_arm64.deb
+Size: 74028
+MD5sum: e56de47bb1f185f41a1894cb53085aae
+SHA256: 329efe726e24a413b9933e298ce24d255973ec111eea0ca721157968fd24156a
+
+
+Package: libgssapi-krb5-2
+Source: krb5
+Version: 1.21.3-5+deb13u1
+Installed-Size: 487
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Depends: libkrb5-3 (= 1.21.3-5+deb13u1), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkrb5support0 (= 1.21.3-5+deb13u1)
+Suggests: krb5-doc, krb5-user
+Description: MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description-md5: 2dd7fe357b29d0ba6727171c01f0301c
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libgssapi-krb5-2_1.21.3-5+deb13u1_arm64.deb
+Size: 127624
+MD5sum: c6764c2e97c8a986f6d2ee2fd774876d
+SHA256: 70803e8f5b9dd0a7167671bdd0b3cd05642384c1fc49e8270d340d85bf6c7d4c
+
+
+Package: libi2c0
+Source: i2c-tools
+Version: 4.4-2
+Installed-Size: 87
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: userspace I2C programming library
+Multi-Arch: same
+Homepage: https://www.kernel.org/pub/software/utils/i2c-tools/
+Description-md5: 84e322bb21235ed698cbc4303d029f5a
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libi2c0_4.4-2_arm64.deb
+Size: 9736
+MD5sum: 9683d5cadd21d80d4625bf94e725adfe
+SHA256: ba334060dff683136ec37249675fb9b8542dec645a008f24fbfccd920abe257a
+
+
+Package: libk5crypto3
+Source: krb5
+Version: 1.21.3-5+deb13u1
+Installed-Size: 278
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libkrb5support0 (= 1.21.3-5+deb13u1)
+Suggests: krb5-doc, krb5-user
+Breaks: libgssapi-krb5-2 (<= 1.18~), libkrb5-3 (<= 1.18~)
+Description: MIT Kerberos runtime libraries - Crypto Library
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description-md5: 4b107bcb8481fee0b8b11744a386a6b0
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libk5crypto3_1.21.3-5+deb13u1_arm64.deb
+Size: 81416
+MD5sum: c8bf0efa3716f167a27d7abebf37ed1e
+SHA256: 2453e8d4fa3b91b868d5bc10e84a15ad9c7bc4e4cb49379cb1f560bdce50db4a
+
+
+Package: libkeyutils1
+Source: keyutils
+Version: 1.6.3-6
+Installed-Size: 85
+Maintainer: Christian Kastner <ckk@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: Linux Key Management Utilities (library)
+Multi-Arch: same
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+Description-md5: 5c4d88a0a818e5ef897f2a9fa5c3ac2d
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libkeyutils1_1.6.3-6_arm64.deb
+Size: 9716
+MD5sum: 99c1055d83f9c4aeb81adf8007bcdf04
+SHA256: 5e680f317a6613161986417fb3ed63007c9228343f5ac2348551b103cc7fd7b4
+
+
+Package: libkmod2
+Source: kmod
+Version: 34.2-2
+Installed-Size: 168
+Maintainer: Marco d'Itri <md@linux.it>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libssl3t64 (>= 3.0.0)
+Description: libkmod shared library
+Multi-Arch: same
+Description-md5: e60216aabe72168f06218f037958581e
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libkmod2_34.2-2_arm64.deb
+Size: 59708
+MD5sum: 562f5ebd21a4df736908c8cce5082bab
+SHA256: 01d2bf4ead7f6da5aca7f1ecc108cbe858a349ca55368742ead758fa7383e10a
+
+
+Package: libkrb5-3
+Source: krb5
+Version: 1.21.3-5+deb13u1
+Installed-Size: 1166
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Depends: libkrb5support0 (= 1.21.3-5+deb13u1), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkeyutils1 (>= 1.5.9), libssl3t64 (>= 3.0.0)
+Recommends: krb5-locales
+Suggests: krb5-doc, krb5-user
+Breaks: libapache2-mod-auth-kerb (<= 5.4-2.4)
+Description: MIT Kerberos runtime libraries
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description-md5: 07bb931a85fb24c6a0ef0f62a94bb26c
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libkrb5-3_1.21.3-5+deb13u1_arm64.deb
+Size: 308256
+MD5sum: 11797c4ef48f45575581133a114f97ae
+SHA256: 1f5c46480abf894f662d894696c8a6c6510c2b20616cd453e88b27b11d3be25d
+
+
+Package: libkrb5support0
+Source: krb5
+Version: 1.21.3-5+deb13u1
+Installed-Size: 154
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Breaks: krb5-admin-server (<< 1.20.1-4~), krb5-kdc (<< 1.20.1-4~), krb5-pkinit (<< 1.20.1-4~), krb5-user (<< 1.20.1-4~), libgssapi-krb5-2 (<< 1.20), libk5crypto3 (<< 1.20.1-4~), libkadm5clnt-mit9 (<< 1.13~alpha1-1), libkadm5srv-mit12 (<< 1.20.1-4~), libkadm5srv-mit9 (<< 1.13~alpha1-1), libkdb5-10t64 (<< 1.20.1-4~), libkdb5-8 (<< 1.16), libkrb5-3 (<< 1.20.1-4~)
+Description: MIT Kerberos runtime libraries - Support library
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description-md5: 4f3abf66dd7bfd20406fc400a05b0693
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libkrb5support0_1.21.3-5+deb13u1_arm64.deb
+Size: 32508
+MD5sum: 45ad6610821eb7a7f7041f3ec8749cc7
+SHA256: 6381bcb54e58854f9ebac2dfa580c3d6112d01b4ca3f725e7263b9374f79608e
+
+
+Package: liblastlog2-2
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 124
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libsqlite3-0 (>= 3.5.9)
+Description: lastlog2 database shared library
+Multi-Arch: same
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: eea62ff73e66a83c684042e59cac1a51
+Section: libs
+Priority: optional
+Filename: pool/liblastlog2-2_2.41.5-0+deb13u1_arm64.deb
+Size: 28616
+MD5sum: 3bb2ab8f9500b16bde2235ffb6ea2c9b
+SHA256: 934e7f90814e014aa0ab8ffbadef4f31ce44228b7135db9b733f4b68cabfccfc
+
+
+Package: liblgpio1
+Source: lg-gpio
+Version: 0.2.2-1~rpt1+trixie
+Architecture: arm64
+Maintainer: Serge Schneider <serge@raspberrypi.com>
+Installed-Size: 148
+Depends: libc6 (>= 2.34)
+Multi-Arch: same
+Homepage: https://abyz.me.uk/lg
+Priority: optional
+Section: libs
+Filename: pool/liblgpio1_0.2.2-1~rpt1+trixie_arm64.deb
+Size: 42110
+SHA512: 2eda9eb09c8bd1429995f0c8f0ba2b065b66bb17b69ce80e02b6fe508ff9057be7b8f0ab93afa929d2f2e288deb763764e4636bf8f39c08ac899c71955a7e9ec
+SHA256: d4cbc085dbdc9f7acd2bb9bdbbacf3d5b476e814d1aa269ed26dcf10b24cba25
+SHA1: aaf35e0c33dc6e7748d339ce97e375de0d8db88b
+MD5sum: c06aaf02f8c6640a6c1db5549c2282db
+Description: Control GPIO pins via gpiochip devices - shared libraries
+ The lgpio library is a fully featured library for controlling the GPIO pins
+ of the local board. It includes facilities for software PWM, callbacks on
+ level change, I2C, SPI, and UART wrappers.
+ .
+ This package contains the lgpio library itself.
+
+
+Package: liblzma5
+Source: xz-utils
+Version: 5.8.1-1+deb13u2
+Installed-Size: 435
+Maintainer: Sebastian Andrzej Siewior <sebastian@breakpoint.cc>
+Architecture: arm64
+Depends: libc6 (>= 2.34)
+Breaks: liblzma2 (<< 5.1.1alpha+20110809-3~)
+Description: XZ-format compression library
+Homepage: https://tukaani.org/xz/
+Description-md5: 0ceca09eb4ab99863be3578fa55e7d2b
+Multi-Arch: same
+Section: libs
+Priority: optional
+Filename: pool/liblzma5_5.8.1-1+deb13u2_arm64.deb
+Size: 302984
+SHA256: 88f3aa499dc30edf01b9209ab40f11e37edfbecef971f84f4721de1874ed4827
+
+
+Package: libmd0
+Source: libmd (1.1.0-2)
+Version: 1.1.0-2+b1
+Installed-Size: 102
+Maintainer: Guillem Jover <guillem@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.33)
+Description: message digest functions from BSD systems - shared library
+Multi-Arch: same
+Homepage: https://www.hadrons.org/software/libmd/
+Description-md5: 9f178d99a8400fec0a8ae1aa28518f9b
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libmd0_1.1.0-2+b1_arm64.deb
+Size: 33664
+MD5sum: dff2532846e38b6debcf9b0d6927c826
+SHA256: 772e86842fd3fa1816a0cfee4833a73996aaa550461491543b886b9c8f999052
+
+
+Package: libmnl0
+Source: libmnl
+Version: 1.0.5-3
+Installed-Size: 86
+Maintainer: Debian Netfilter Packaging Team <pkg-netfilter-team@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: minimalistic Netlink communication library
+Multi-Arch: same
+Homepage: https://netfilter.org/projects/libmnl/
+Description-md5: 6e8dc655315a40a8d6d0cab77a49b003
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libmnl0_1.0.5-3_arm64.deb
+Size: 11852
+MD5sum: 07f2ae28aa342ca7db5f4eec38f990fa
+SHA256: f21bb29056e9ede0031cc411ffa3b1272858fa4b950e1cd9e50756c5c2ece97f
+
+
+Package: libmount1
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 653
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Depends: libblkid1 (= 2.41.5-0+deb13u1), libc6 (>= 2.38), libselinux1 (>= 3.1~)
+Suggests: cryptsetup-bin
+Description: device mounting library
+Multi-Arch: same
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: 7e446c44302ff94779f1434f2e05d553
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libmount1_2.41.5-0+deb13u1_arm64.deb
+Size: 200668
+MD5sum: 60cddaba26df3e438e65ec04a24046cd
+SHA256: 14e2d555459f3c0b1442bb49dd2d266ea202a003198c86f65508a1dbfaa18732
+
+
+Package: libncursesw6
+Source: ncurses
+Version: 6.5+20250216-2
+Installed-Size: 568
+Maintainer: Ncurses Maintainers <ncurses@packages.debian.org>
+Architecture: arm64
+Depends: libtinfo6 (= 6.5+20250216-2), libc6 (>= 2.34)
+Recommends: libgpm2
+Description: shared libraries for terminal handling (wide character support)
+Multi-Arch: same
+Homepage: https://invisible-island.net/ncurses/
+Description-md5: 1a69a793355bf1fff9186f00b71dd14a
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libncursesw6_6.5+20250216-2_arm64.deb
+Size: 124048
+MD5sum: 528305c632e338ae56351cf03c26f084
+SHA256: 72121aeb08be2d915da321ddfae74f62a0764286f336279b2c2609ba07496d6d
+
+
+Package: libpam-modules
+Source: pam
+Version: 1.7.0-5
+Installed-Size: 3055
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Replaces: libpam-umask, libpam0g-util
+Provides: libpam-mkhomedir, libpam-motd, libpam-umask
+Pre-Depends: libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libcrypt1 (>= 1:4.3.0), libdb5.3t64, libpam0g (>= 1.4.1), libselinux1 (>= 3.1~), libsystemd0 (>= 254), debconf (>= 0.5) | debconf-2.0, libpam-modules-bin (= 1.7.0-5)
+Conflicts: libpam-mkhomedir, libpam-motd, libpam-umask
+Description: Pluggable Authentication Modules for PAM
+Multi-Arch: same
+Homepage: http://www.linux-pam.org/
+Description-md5: 234b9429528430ead853cc8bbe97ffb4
+Tag: implemented-in::c, role::plugin, security::authentication
+Section: admin
+Priority: required
+Filename: pool/libpam-modules_1.7.0-5_arm64.deb
+Size: 172452
+MD5sum: cd3be4eb5319bbdb9c7096e647371887
+SHA256: 3c6c4b0be396f2a90d150effd480e06674d7d22739fe4c54ffbf95587fe2bcf4
+
+
+Package: libpam-modules-bin
+Source: pam
+Version: 1.7.0-5
+Installed-Size: 446
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Replaces: libpam-modules (<< 1.5.2-5~)
+Depends: libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libcrypt1 (>= 1:4.3.0), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libsystemd0 (>= 254)
+Description: Pluggable Authentication Modules for PAM - helper binaries
+Multi-Arch: foreign
+Homepage: http://www.linux-pam.org/
+Description-md5: 25d278fc7450d5202a9a137f71302e58
+Tag: admin::login, admin::user-management, implemented-in::c, protocol::ldap,
+ role::plugin, role::program, role::shared-lib,
+ security::authentication, use::login
+Section: admin
+Priority: required
+Filename: pool/libpam-modules-bin_1.7.0-5_arm64.deb
+Size: 48272
+MD5sum: 8048f3eebfb6abff174959ab5ca5d668
+SHA256: 8c50ad191934474b5177cba48aed2c4023ec8392ef7096808311315c50b3bfec
+
+
+Package: libpam-runtime
+Source: pam
+Version: 1.7.0-5
+Installed-Size: 1028
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: all
+Replaces: libpam-modules (<< 1.7.0), libpam-modules-bin (<< 1.7.0)
+Depends: debconf (>= 0.5) | debconf-2.0, debconf (>= 1.5.19) | cdebconf, libpam-modules (>= 1.0.1-6)
+Breaks: libpam-modules (<< 1.7.0), libpam-modules-bin (<< 1.7.0)
+Description: Runtime support for the PAM library
+Multi-Arch: foreign
+Homepage: http://www.linux-pam.org/
+Description-md5: bc15ddbf92ee7965a8588141c54bb5a1
+Tag: implemented-in::c, role::app-data, role::program,
+ security::authentication, use::configuring
+Section: admin
+Priority: required
+Filename: pool/libpam-runtime_1.7.0-5_all.deb
+Size: 248720
+MD5sum: 33352d4b91bffa6bf074b837862f8029
+SHA256: b02792c9ed6174db695a653b95ef3629fdac3a73ba1eff1754ab161b5711bfbf
+
+
+Package: libpam0g
+Source: pam
+Version: 1.7.0-5
+Installed-Size: 295
+Maintainer: Sam Hartman <hartmans@debian.org>
+Architecture: arm64
+Replaces: libpam0g-util, libpam0t64 (<< 1.5.3-5)
+Depends: libaudit1 (>= 1:2.2.1), libc6 (>= 2.34), debconf (>= 0.5) | debconf-2.0
+Suggests: libpam-doc
+Breaks: libpam0t64 (<< 1.5.3-5)
+Description: Pluggable Authentication Modules library
+Multi-Arch: same
+Homepage: http://www.linux-pam.org/
+Description-md5: af00a40029e1e1d2ad04c042c3b18095
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libpam0g_1.7.0-5_arm64.deb
+Size: 68776
+MD5sum: 34f1d982ce27320ba9e5478766f77bd6
+SHA256: 2dd0fdc9af8a8a48f0a54581f74005d4d8623baa8aea9ac3d201624c3217b6d3
+
+
+Package: libpcre2-8-0
+Source: pcre2
+Version: 10.46-1~deb13u3
+Installed-Size: 722
+Maintainer: Matthew Vernon <matthew@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.34)
+Description: New Perl Compatible Regular Expression Library- 8 bit runtime files
+Homepage: https://github.com/PCRE2Project/pcre2
+Description-md5: c7a3d45ed09bfb032aada6998b70c4e1
+Multi-Arch: same
+Section: libs
+Priority: optional
+Filename: pool/libpcre2-8-0_10.46-1~deb13u3_arm64.deb
+Size: 262648
+SHA256: 1a02b7129990690ea095fd35d7ace6853742923d158019e1fb4ef27efd2c51a7
+
+
+Package: libperl5.40
+Source: perl
+Version: 5.40.1-6+deb13u1
+Installed-Size: 31049
+Maintainer: Niko Tyni <ntyni@debian.org>
+Architecture: arm64
+Replaces: libarchive-tar-perl (<= 1.38-2), libcompress-raw-bzip2-perl (<< 2.212), libcompress-raw-zlib-perl (<< 2.212), libcompress-zlib-perl (<< 2.212), libdigest-md5-perl (<< 2.58.01), libdigest-sha-perl (<< 6.04), libencode-perl (<< 3.21), libio-compress-base-perl (<< 2.212), libio-compress-bzip2-perl (<< 2.212), libio-compress-perl (<< 2.212), libio-compress-zlib-perl (<< 2.212), libmime-base64-perl (<< 3.16.01), libmodule-corelist-perl (<< 2.14-2), libstorable-perl (<< 3.32), libsys-syslog-perl (<< 0.36), libthreads-perl (<< 2.40), libthreads-shared-perl (<< 1.69), libtime-hires-perl (<< 1.9777), libtime-piece-perl (<< 1.3401.01), perl (<< 5.22.0~), perl-base (<< 5.22.0~)
+Depends: libbz2-1.0, libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libdb5.3t64, libgdbm-compat4t64 (>= 1.18-3), libgdbm6t64 (>= 1.21), zlib1g (>= 1:1.2.3.4), perl-modules-5.40 (>= 5.40.1-6+deb13u1)
+Suggests: sensible-utils
+Breaks: libcompress-raw-bzip2-perl (<< 2.212), libcompress-raw-zlib-perl (<< 2.212), libcompress-zlib-perl (<< 2.212), libdigest-md5-perl (<< 2.58.01), libdigest-sha-perl (<< 6.04), libencode-perl (<< 3.21), libfilter-perl (<< 1.64), libio-compress-base-perl (<< 2.212), libio-compress-bzip2-perl (<< 2.212), libio-compress-perl (<< 2.212), libio-compress-zlib-perl (<< 2.212), libmime-base64-perl (<< 3.16.01), libstorable-perl (<< 3.32), libsys-syslog-perl (<< 0.36), libthreads-perl (<< 2.40), libthreads-shared-perl (<< 1.69), libtime-hires-perl (<< 1.9777), libtime-piece-perl (<< 1.3401.01)
+Description: shared Perl library
+Multi-Arch: same
+Homepage: https://dev.perl.org/perl5/
+Description-md5: 8c14b89b13d2c91d9c1b54920feef55b
+Section: libs
+Priority: optional
+Filename: pool/libperl5.40_5.40.1-6+deb13u1_arm64.deb
+Size: 4137968
+MD5sum: e7e7d1d6415c3ef36e0ac94f73654935
+SHA256: b3cf688efb6096b2f3d95e96ad5b216602146ad11f792c1f3b2f66b5556241d9
+
+
+Package: libpython3-stdlib
+Source: python3-defaults
+Version: 3.13.5-1
+Installed-Size: 28
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Depends: libpython3.13-stdlib (>= 3.13.5-1~)
+Description: interactive high-level object-oriented language (default python3 version)
+Multi-Arch: same
+Homepage: https://www.python.org/
+Description-md5: ef3000f6654c3dc376204f793112b14a
+Tag: role::metapackage
+Section: python
+Priority: optional
+Filename: pool/libpython3-stdlib_3.13.5-1_arm64.deb
+Size: 10180
+MD5sum: 37bda3e635c0316f2ab6826013f45c41
+SHA256: 0e5b09b3c90f34399a357c32e1be08a3f31b39d3c615464f00354b309f82e732
+
+
+Package: libpython3.13-minimal
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Installed-Size: 5468
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Replaces: libpython3.13-stdlib (<< 3.13.1-3~)
+Depends: libc6 (>= 2.17), libssl3t64 (>= 3.4.0)
+Recommends: libpython3.13-stdlib
+Conflicts: binfmt-support (<< 1.1.2)
+Breaks: libpython3.13-stdlib (<< 3.13.1-3~)
+Description: Minimal subset of the Python language (version 3.13)
+Multi-Arch: same
+Description-md5: 27c5988c4d00dbac20f8472c2133a9c6
+Section: python
+Priority: optional
+Filename: pool/libpython3.13-minimal_3.13.5-2+deb13u5_arm64.deb
+Size: 856328
+MD5sum: a60db4f55e55c751e4d2ddec189e4f56
+SHA256: 3655ef258b19142cf6fe38ef89731d5c630b2cf3309632494a720b28c1cfcd85
+
+
+Package: libpython3.13-stdlib
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Installed-Size: 10511
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Depends: libpython3.13-minimal (= 3.13.5-2+deb13u5), media-types | mime-support, netbase, tzdata, libbz2-1.0, libc6 (>= 2.38), libdb5.3t64, libffi8 (>= 3.4), liblzma5 (>= 5.1.1alpha+20120614), libncursesw6 (>= 6.1), libreadline8t64 (>= 7.0~beta), libsqlite3-0 (>= 3.36.0), libtinfo6 (>= 6), libuuid1 (>= 2.20.1)
+Description: Interactive high-level object-oriented language (standard library, version 3.13)
+Multi-Arch: same
+Description-md5: b20ac751fde01674620d7f262bf60415
+Section: python
+Priority: optional
+Filename: pool/libpython3.13-stdlib_3.13.5-2+deb13u5_arm64.deb
+Size: 1894712
+MD5sum: 620dae3b5b2e73c5e8c789b340d20b5e
+SHA256: d1178d24e4d143cc6c577d9dc0f26dd982efccc2e600d25ce86361f168a22be0
+
+
+Package: libreadline8t64
+Source: readline
+Version: 8.2-6
+Installed-Size: 557
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Replaces: libreadline8
+Provides: libreadline8 (= 8.2-6)
+Depends: readline-common, libc6 (>= 2.38), libtinfo6 (>= 6)
+Breaks: libreadline8 (<< 8.2-6)
+Description: GNU readline and history libraries, run-time libraries
+Multi-Arch: same
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Description-md5: 02109af5819248ca867891090079f329
+Section: libs
+Priority: optional
+Filename: pool/libreadline8t64_8.2-6_arm64.deb
+Size: 159264
+MD5sum: df1d10d47539255b80a222110f6f0bca
+SHA256: f78ff432b2a627bc04f7eef0e6e2696501c9e06feca748a5b741d5e594429033
+
+
+Package: libseccomp2
+Source: libseccomp
+Version: 2.6.0-2
+Installed-Size: 217
+Maintainer: Kees Cook <kees@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: high level interface to Linux seccomp filter
+Multi-Arch: same
+Homepage: https://github.com/seccomp/libseccomp
+Description-md5: 7ee97a8161e83bfebc75870eb92bde51
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libseccomp2_2.6.0-2_arm64.deb
+Size: 51012
+MD5sum: 9a6ec6b41e1d9ff664b1f6800c09e4d1
+SHA256: 013d0af0444177960d5899f4673e35d492f31edfc40cb8d5a82bb56147ab2e35
+
+
+Package: libselinux1
+Source: libselinux
+Version: 3.8.1-1
+Installed-Size: 289
+Maintainer: Debian SELinux maintainers <selinux-devel@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libpcre2-8-0 (>= 10.22)
+Description: SELinux runtime shared libraries
+Multi-Arch: same
+Homepage: https://github.com/SELinuxProject
+Description-md5: 90f6e1cb06c527bc3fc11ec6f969c59c
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libselinux1_3.8.1-1_arm64.deb
+Size: 79352
+MD5sum: 1d49e99295c51fafc01829ddb97b433b
+SHA256: fc13da4c7783b8f4361d92ef1045931f298d1b0ac78ed1a85c2232615f49fc6f
+
+
+Package: libsemanage-common
+Source: libsemanage
+Version: 3.8.1-1
+Installed-Size: 21
+Maintainer: Debian SELinux maintainers <selinux-devel@lists.alioth.debian.org>
+Architecture: all
+Description: Common files for SELinux policy management libraries
+Multi-Arch: foreign
+Homepage: https://selinuxproject.org
+Description-md5: c7a0a093650c85e838f42492add9b46b
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsemanage-common_3.8.1-1_all.deb
+Size: 7812
+MD5sum: e27a7f67a7f2d8a78ccc5d7ff402a103
+SHA256: 65375d886749c236bd1da4d9990b7c2469d2fe66019a28e5614f6814376d3dcb
+
+
+Package: libsemanage2
+Source: libsemanage
+Version: 3.8.1-1
+Installed-Size: 354
+Maintainer: Debian SELinux maintainers <selinux-devel@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libsemanage-common (>= 3.8.1-1), libaudit1 (>= 1:2.2.1), libbz2-1.0, libc6 (>= 2.38), libselinux1 (>= 3.8.1), libsepol2 (>= 3.8.1)
+Description: SELinux policy management library
+Multi-Arch: same
+Homepage: https://selinuxproject.org
+Description-md5: 8998b538051f37f69c5f1bf9a005fa56
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsemanage2_3.8.1-1_arm64.deb
+Size: 87840
+MD5sum: f90a46e62f80ae20d81b9af869bdae75
+SHA256: ed73a76d3c39ac5cbd0a447527bba3dc33d3ec3785af7583b70ab41f85fc0243
+
+
+Package: libsepol2
+Source: libsepol
+Version: 3.8.1-1
+Installed-Size: 863
+Maintainer: Debian SELinux maintainers <selinux-devel@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: SELinux library for manipulating binary security policies
+Multi-Arch: same
+Homepage: https://selinuxproject.org
+Description-md5: d569fae7efa3328b3d40879b104d9a63
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsepol2_3.8.1-1_arm64.deb
+Size: 266256
+MD5sum: 18c9d3b0c5cb95b53d4e7b3a31a2f32b
+SHA256: 0119cbb4d12a6b5093430a00714019bac87a446f34f21d834453742f1af35b8b
+
+
+Package: libsmartcols1
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 457
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Description: smart column output alignment library
+Multi-Arch: same
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: d5382f0223188fc45ed69f879488c198
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsmartcols1_2.41.5-0+deb13u1_arm64.deb
+Size: 139452
+MD5sum: 2c74026bd3ec9e72dbd6956ca8334ddb
+SHA256: 1881ac0bc2a58a52ecbf6e7690b17552233b71e94129db79e2302656b0d22f24
+
+
+Package: libsqlite3-0
+Source: sqlite3
+Version: 3.46.1-7+deb13u2
+Installed-Size: 1854
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38)
+Breaks: crowdsec (<< 1.4), python-migrate (<< 0.11.0-4~), python3-migrate (<< 0.11.0-4~)
+Description: SQLite 3 shared library
+Multi-Arch: same
+Homepage: https://www.sqlite.org/
+Description-md5: 701b171ca60f3c96227ee4783a35419c
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsqlite3-0_3.46.1-7+deb13u2_arm64.deb
+Size: 854152
+MD5sum: ecfc1fee1bc8fac7597096704e64568b
+SHA256: 5b09efca71cb7a16d67f5453af3989ae1a84fe6b68c6dd3913de527cb0ca23aa
+
+
+Package: libssl3t64
+Source: openssl
+Version: 3.5.7-1~deb13u3+rpt1
+Architecture: arm64
+Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 8019
+Depends: libc6 (>= 2.38), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4), openssl-provider-legacy
+Breaks: freeradius (<< 3.2.7+dfsg-1+deb13u1), libssl3 (<< 3.5.7-1~deb13u3+rpt1), openssh-client (<< 1:9.4p1), openssh-server (<< 1:9.4p1), python3-m2crypto (<< 0.38.0-4)
+Replaces: libssl3
+Provides: libssl3 (= 3.5.7-1~deb13u3+rpt1)
+Multi-Arch: same
+Homepage: https://openssl-library.org
+Priority: optional
+Section: libs
+Filename: pool/libssl3t64_3.5.7-1~deb13u3+rpt1_arm64.deb
+Size: 3447484
+SHA512: b818217109493ee56948400f9ffd85b049ea2c2328d21a46f97abca8fc0912ec1396e7f5b3cddf2d98a649c02503ceabd401f3e6fcad7d36641cc0ac7421e589
+SHA256: 262d6d47024aa2277e7886396ffedb9c02a3ce6d09a07bf126b68214ace56d99
+SHA1: cf1ce7feea144b608b6dfb09f8d4cc3aff865665
+MD5sum: f6aef17017246bd936d013fe1f5ae39c
+Description: Secure Sockets Layer toolkit - shared libraries
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It provides the libssl and libcrypto shared libraries.
+
+
+Package: libsystemd-shared
+Source: systemd
+Version: 257.13-1~deb13u1
+Installed-Size: 6946
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libacl1 (>= 2.2.23), libaudit1 (>= 1:2.2.1), libblkid1 (>= 2.30.2), libc6 (>= 2.39), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.4.0), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.4.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0)
+Recommends: libkmod2, libzstd1
+Suggests: libarchive13t64, libbpf1, libcryptsetup12, libdw1t64, libelf1t64, libfido2-1, libgcrypt20, libidn2-0, libip4tc2, liblz4-1, liblzma5, libp11-kit0, libpcre2-8-0, libpwquality1, libqrencode4, libtss2-rc0t64
+Description: systemd shared private library
+Multi-Arch: same
+Homepage: https://systemd.io
+Description-md5: 96ee33bdb47b225b7cbe0eccdc682e81
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsystemd-shared_257.13-1~deb13u1_arm64.deb
+Size: 1921984
+MD5sum: 53b27e42d5ca6083ad65e77ae2559a57
+SHA256: b48df445566ff6c39395c9fc571524c9e03803bc2e434d7869fc21e723c64b4d
+
+
+Package: libsystemd0
+Source: systemd
+Version: 257.13-1~deb13u1
+Installed-Size: 1276
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.39), libcap2 (>= 1:2.10)
+Recommends: libzstd1
+Suggests: libgcrypt20, liblz4-1, liblzma5
+Description: systemd utility library
+Multi-Arch: same
+Homepage: https://systemd.io
+Description-md5: 9afc42993cf4bce87281097b6b9586c9
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libsystemd0_257.13-1~deb13u1_arm64.deb
+Size: 422500
+MD5sum: f9b47dfbbe5af4fa7250661b0befb5ac
+SHA256: d2f63c408549c29eaefb6f4c948393edce99f45ee8e43c991391bef63fb7d54b
+
+
+Package: libtinfo6
+Source: ncurses
+Version: 6.5+20250216-2
+Installed-Size: 673
+Maintainer: Ncurses Maintainers <ncurses@packages.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.34)
+Breaks: tmux (<< 3.3a-4)
+Description: shared low-level terminfo library for terminal handling
+Multi-Arch: same
+Homepage: https://invisible-island.net/ncurses/
+Description-md5: f681846d99e5156a0882bb53c35d3244
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libtinfo6_6.5+20250216-2_arm64.deb
+Size: 341360
+MD5sum: 8e8ca4096d7cef688cde8918acef9e2f
+SHA256: 2a747f7fff3c2347c357387a7133df997410f07ba1b1df1a1461a97bd7fbc2fc
+
+
+Package: libtirpc-common
+Source: libtirpc
+Version: 1.3.6+ds-1
+Installed-Size: 32
+Maintainer: Josue Ortega <josue@debian.org>
+Architecture: all
+Replaces: libtirpc1, libtirpc3t64 (<< 1.1.4-0.1~)
+Breaks: libtirpc1, libtirpc3t64 (<< 1.1.4-0.1~)
+Description: transport-independent RPC library - common files
+Multi-Arch: foreign
+Homepage: http://sourceforge.net/projects/libtirpc
+Description-md5: f186b4d689860df1502b7e1917b6dad9
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libtirpc-common_1.3.6+ds-1_all.deb
+Size: 11004
+MD5sum: d536fb98a02d3d13a7b1a29e3a038131
+SHA256: 300f582e2c9151a8d329568c705cadc76252c417147312fe331c4560d2c7a6c3
+
+
+Package: libtirpc3t64
+Source: libtirpc
+Version: 1.3.6+ds-1
+Installed-Size: 304
+Maintainer: Josue Ortega <josue@debian.org>
+Architecture: arm64
+Replaces: libtirpc3
+Provides: libtirpc3 (= 1.3.6+ds-1)
+Depends: libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libtirpc-common (>= 1.3.6+ds-1)
+Breaks: libtirpc3 (<< 1.3.6+ds-1), nfs-common (<< 1:1.2.8-7), nfs-kernel-server (<< 1:1.2.8-7)
+Description: transport-independent RPC library
+Multi-Arch: same
+Homepage: http://sourceforge.net/projects/libtirpc
+Description-md5: 604bfb6c9b5f2aed27c76dfa111bffcf
+Section: libs
+Priority: optional
+Filename: pool/libtirpc3t64_1.3.6+ds-1_arm64.deb
+Size: 79084
+MD5sum: 9b7e780ab6ed99d6cfc401ef47c2cfe9
+SHA256: ae390ce96435829f0d5252305fb9b22001f5bcc85477e452373ddb2a4fa4dbc1
+
+
+Package: libudev1
+Source: systemd
+Version: 257.13-1~deb13u1
+Installed-Size: 405
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libcap2 (>= 1:2.10)
+Suggests: libidn2-0
+Description: libudev shared library
+Multi-Arch: same
+Homepage: https://systemd.io
+Description-md5: ee41de00cbb160aaa4ae2b193df34f91
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libudev1_257.13-1~deb13u1_arm64.deb
+Size: 144536
+MD5sum: 44fbdd0dbaf630ce7ca8ab508f5ba1e7
+SHA256: 459b1c9c17cc3c586e90d13d2a991715d498c6eed6c046cabf321021167bc380
+
+
+Package: libusb-1.0-0
+Source: libusb-1.0
+Version: 2:1.0.28-1
+Installed-Size: 161
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.38), libudev1 (>= 183)
+Description: userspace USB programming library
+Multi-Arch: same
+Homepage: http://www.libusb.info
+Description-md5: 2dcfdc1b1a0fdb8e8f86496cec6f9062
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libusb-1.0-0_1.0.28-1_arm64.deb
+Size: 56108
+MD5sum: 1a592e22da33e4c20a0a1fe62f584140
+SHA256: 1eed4dc72f3e6fe22dc8c20aba32f0c0c596a51d3e1c1e4c401937005e78ef11
+
+
+Package: libuuid1
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 126
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Replaces: libuuid1t64
+Provides: libuuid1t64 (= 2.41.5-0+deb13u1)
+Depends: libc6 (>= 2.38)
+Suggests: uuid-runtime
+Breaks: libuuid1t64 (<< 2.41.5-0+deb13u1)
+Description: Universally Unique ID library
+Multi-Arch: same
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: f31dd3d34d42a99fedd60c9fb7d79469
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libuuid1_2.41.5-0+deb13u1_arm64.deb
+Size: 37648
+MD5sum: d85d29c5db45b24322dbae0c85bfb4ca
+SHA256: 448ad6b190184dbff24508ef2eda88bd737a5ffc0f9750eb779fcf9885292bea
+
+
+Package: libxtables12
+Source: iptables
+Version: 1.8.11-2
+Installed-Size: 101
+Maintainer: Debian Netfilter Packaging Team <team+pkg-netfilter-team@tracker.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.34)
+Description: netfilter xtables library
+Multi-Arch: same
+Homepage: https://www.netfilter.org/
+Description-md5: e6f38743b8298f7d8d5062979674cafb
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libxtables12_1.8.11-2_arm64.deb
+Size: 30648
+MD5sum: 01330d52881256fe711a915fb3ba1334
+SHA256: b200a559a4ae1b4ebcee4fb0fcaef6a16ef01abbe3da8887de15e800b1a6440d
+
+
+Package: libyaml-0-2
+Source: libyaml
+Version: 0.2.5-2
+Installed-Size: 151
+Maintainer: Florian Ernst <florian@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.17)
+Description: Fast YAML 1.1 parser and emitter library
+Multi-Arch: same
+Homepage: https://github.com/yaml/libyaml
+Description-md5: dc7536751a3eb6ce248dda2ad4cfcca2
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libyaml-0-2_0.2.5-2_arm64.deb
+Size: 49164
+MD5sum: 84b665abc1bbc1450b803780589aa5d9
+SHA256: c81500b4c93e29ac28cdded7ec5bf9950c75f8c76c386669ccb6fb854c4daf72
+
+
+Package: libzstd1
+Source: libzstd
+Version: 1.5.7+dfsg-1
+Installed-Size: 748
+Maintainer: RPM packaging team <team+pkg-rpm@tracker.debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.34)
+Description: fast lossless compression algorithm
+Multi-Arch: same
+Homepage: https://github.com/facebook/zstd
+Description-md5: 5529781042229a3d4fc1e69daa94d736
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/libzstd1_1.5.7+dfsg-1_arm64.deb
+Size: 266052
+MD5sum: 439dda611ba0b0d0465d5f2a373c43fe
+SHA256: 924540bd59fdbfa77a0604360efdaca54411a43daf11c7e002a3c64791b67448
+
+
+Package: login.defs
+Source: shadow
+Version: 1:4.17.4-2
+Installed-Size: 214
+Maintainer: Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>
+Architecture: all
+Replaces: login (<< 1:4.16.0-2~)
+Description: system user management configuration
+Multi-Arch: foreign
+Homepage: https://github.com/shadow-maint/shadow
+Description-md5: 4085dc032cb3ecfa269c4c2c2b85249c
+Section: admin
+Priority: required
+Filename: pool/login.defs_4.17.4-2_all.deb
+Size: 186124
+MD5sum: b6eb2480a7da34d774e68f6223f275ac
+SHA256: b4bbb8242cbf5588de7aafeb9d578a3dee1db2891f444ab454fd30bd80ccf2b4
+
+
+Package: media-types
+Version: 13.0.0
+Installed-Size: 98
+Maintainer: Mime-Support Packagers <team+debian-mimesupport-packagers@tracker.debian.org>
+Architecture: all
+Replaces: mime-support (<< 3.65)
+Breaks: mime-support (<< 3.65)
+Description: List of standard media types and their usual file extension
+Multi-Arch: foreign
+Description-md5: 1f316b51a44bfe33091e9f103c610fa4
+Section: net
+Priority: standard
+Filename: pool/media-types_13.0.0_all.deb
+Size: 29336
+MD5sum: 3d78beccf2775d0b95c2fbd174ab20d8
+SHA256: 0788e4b0b72db1bcf74a19cb24c3511e7770ad0b341f0f30e361701c3072f53e
+
+
+Package: mount
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 657
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Pre-Depends: libblkid1 (= 2.41.5-0+deb13u1), libc6 (>= 2.38), libmount1 (= 2.41.5-0+deb13u1), libselinux1 (>= 3.1~), libsmartcols1 (= 2.41.5-0+deb13u1)
+Suggests: nfs-common
+Description: tools for mounting and manipulating filesystems
+Multi-Arch: foreign
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: 90e187380786a435bb9c85b37afa2c5f
+Tag: admin::filesystem, hardware::storage, implemented-in::c,
+ interface::commandline, role::program, scope::utility
+Section: admin
+Priority: required
+Filename: pool/mount_2.41.5-0+deb13u1_arm64.deb
+Size: 161232
+MD5sum: f00301645f7da064f6d52b55a329d62b
+SHA256: 8b40a9eb9f72647c8732e9264c7328233f8ef8e9d962e516edeb210caa6789b6
+
+
+Package: netbase
+Version: 6.5
+Installed-Size: 35
+Maintainer: Marco d'Itri <md@linux.it>
+Architecture: all
+Replaces: ebtables (<< 2.0.11-2)
+Breaks: ebtables (<< 2.0.11-2)
+Description: Basic TCP/IP networking system
+Multi-Arch: foreign
+Description-md5: 0067051a6900632d08b20b289ccd8331
+Tag: network::configuration, role::app-data, suite::debian
+Section: admin
+Priority: important
+Filename: pool/netbase_6.5_all.deb
+Size: 12436
+MD5sum: fd96ad393ce05e5bb055165dd214150d
+SHA256: 76bafa92947ebd37b0a6f9ec6570412041f56edebc1c66d323731216d318471e
+
+
+Package: openssl-provider-legacy
+Source: openssl
+Version: 3.5.7-1~deb13u3+rpt1
+Architecture: arm64
+Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 416
+Depends: libc6 (>= 2.17), libssl3t64 (>= 3.0.3)
+Breaks: libssl3 (<< 3.3.1-5), libssl3t64 (<< 3.3.1-5)
+Replaces: libssl3 (<< 3.3.1-5), libssl3t64 (<< 3.3.1-5)
+Multi-Arch: foreign
+Homepage: https://openssl-library.org
+Priority: optional
+Section: utils
+Filename: pool/openssl-provider-legacy_3.5.7-1~deb13u3+rpt1_arm64.deb
+Size: 325126
+SHA512: e8b2b9d2635c075ee0615ddfd59fdc4d936cc43c5ed764c4b5d8808554a717070725b5082a8dcdc7b45be31b5d10906201836425309429d2d725067c854a0a9b
+SHA256: 517441ee2e38cc5124db8921bb3d30c1dc371becf61c3fe492922d227a331ab0
+SHA1: d7b3c1be9a047b26478f87bd50bd52af2f398d4a
+MD5sum: cb822ff1688987654f9167d7a3d64d67
+Description: Secure Sockets Layer toolkit - cryptographic utility
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ This package contains the legacy provider. The OpenSSL legacy provider
+ supplies OpenSSL implementations of algorithms that have been deemed legacy.
+ Such algorithms have commonly fallen out of use, have been deemed insecure by
+ the cryptography community, or something similar.
+ For details see OSSL_PROVIDER-legacy man page.
+
+
+Package: passwd
+Source: shadow
+Version: 1:4.17.4-2
+Installed-Size: 5317
+Maintainer: Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>
+Architecture: arm64
+Replaces: login (<< 1:4.16.0-2~)
+Depends: base-passwd (>= 3.6.4), libpam-modules, login.defs, libacl1 (>= 2.2.23), libattr1 (>= 1:2.4.44), libaudit1 (>= 1:2.2.1), libbsd0 (>= 0.11.0), libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libsemanage2 (>= 2.0.32)
+Recommends: sensible-utils
+Description: change and administer password and group data
+Multi-Arch: foreign
+Homepage: https://github.com/shadow-maint/shadow
+Description-md5: 5bbd70e421ed3367a8299e53bd7afed4
+Tag: admin::user-management, implemented-in::c, interface::commandline,
+ role::program, security::authentication
+Section: admin
+Priority: required
+Filename: pool/passwd_4.17.4-2_arm64.deb
+Size: 1205920
+MD5sum: 1d1b39b6716f5a1b5cf6dff903dd2cfb
+SHA256: a6863055a3d53bf805dd0048b836e4b7a3d14a899b832a50d577b047da4202d8
+
+
+Package: perl
+Version: 5.40.1-6+deb13u1
+Installed-Size: 841
+Maintainer: Niko Tyni <ntyni@debian.org>
+Architecture: arm64
+Replaces: perl-base (<< 5.36.0-2), perl-modules (<< 5.22.0~)
+Provides: libansicolor-perl (= 5.01), libarchive-tar-perl (= 3.02.001), libattribute-handlers-perl (= 1.03), libautodie-perl (= 2.37), libcompress-raw-bzip2-perl (= 2.212), libcompress-raw-zlib-perl (= 2.212), libcompress-zlib-perl (= 2.212), libcpan-meta-perl (= 2.150010), libcpan-meta-requirements-perl (= 2.143), libcpan-meta-yaml-perl (= 0.018), libdigest-md5-perl (= 2.58.01), libdigest-perl (= 1.20), libdigest-sha-perl (= 6.04), libencode-perl (= 3.21), libexperimental-perl (= 0.032), libextutils-cbuilder-perl (= 0.280240), libextutils-command-perl (= 7.70), libextutils-install-perl (= 2.22), libextutils-parsexs-perl (= 3.510000), libfile-spec-perl (= 3.9100), libhttp-tiny-perl (= 0.088), libi18n-langtags-perl (= 0.45), libio-compress-base-perl (= 2.212), libio-compress-bzip2-perl (= 2.212), libio-compress-perl (= 2.212), libio-compress-zlib-perl (= 2.212), libio-zlib-perl (= 1.15), libjson-pp-perl (= 4.16000), liblocale-maketext-perl (= 1.33), liblocale-maketext-simple-perl (= 0.21.01), libmath-bigint-perl (= 2.003002), libmath-complex-perl (= 1.6200), libmime-base64-perl (= 3.16.01), libmodule-corelist-perl (= 5.20250118.40), libmodule-load-conditional-perl (= 0.74), libmodule-load-perl (= 0.36), libmodule-metadata-perl (= 1.000038), libnet-perl (= 1:3.15), libnet-ping-perl (= 2.76), libparams-check-perl (= 0.38), libparent-perl (= 0.241), libparse-cpan-meta-perl (= 2.150010), libperl-ostype-perl (= 1.010), libpod-escapes-perl (= 1.07), libpod-simple-perl (= 3.45), libstorable-perl (= 3.32), libsys-syslog-perl (= 0.36), libterm-table-perl (= 0.018), libtest-harness-perl (= 3.48), libtest-simple-perl (= 1.302199), libtest-tester-perl (= 1.302199), libtest-use-ok-perl (= 1.302199), libtext-balanced-perl (= 2.06), libthread-queue-perl (= 3.14), libthreads-perl (= 2.40), libthreads-shared-perl (= 1.69), libtime-hires-perl (= 1.9777), libtime-local-perl (= 1.3500), libtime-piece-perl (= 1.3401.01), libunicode-collate-perl (= 1.31), libversion-perl (= 1:0.9930), libversion-requirements-perl, podlators-perl (= 5.01.02)
+Depends: perl-base (= 5.40.1-6+deb13u1), perl-modules-5.40 (>= 5.40.1-6+deb13u1), libperl5.40 (= 5.40.1-6+deb13u1)
+Recommends: netbase
+Suggests: perl-doc, libterm-readline-gnu-perl | libterm-readline-perl-perl, make, libtap-harness-archive-perl
+Conflicts: libjson-pp-perl (<< 2.27200-2)
+Breaks: apt-show-versions (<< 0.22.10), libdist-inkt-perl (<< 0.024-5), libmarc-charset-perl (<< 1.35-3), libperl-dev (<< 5.24.0~), perl-doc (<< 5.40.1-1), perl-modules-5.22, perl-modules-5.24, perl-modules-5.26 (<< 5.26.2-5)
+Description: Larry Wall's Practical Extraction and Report Language
+Multi-Arch: allowed
+Homepage: https://dev.perl.org/perl5/
+Description-md5: 603cb1e5fe66da8106c364f4e9b84082
+Build-Essential: yes
+Tag: devel::interpreter, devel::lang:perl, devel::library, implemented-in::c,
+ implemented-in::perl, interface::commandline, role::devel-lib,
+ role::metapackage, role::program
+Section: perl
+Priority: standard
+Filename: pool/perl_5.40.1-6+deb13u1_arm64.deb
+Size: 267732
+MD5sum: c711b0e21d61aad215e3e7eb7dc091bd
+SHA256: 7f15c34267346a0da41b9fe36d509d70dfb8d39561d275c4f4c53d429290f6d2
+
+
+Package: perl-base
+Source: perl
+Version: 5.40.1-6+deb13u1
+Essential: yes
+Installed-Size: 8006
+Maintainer: Niko Tyni <ntyni@debian.org>
+Architecture: arm64
+Replaces: libfile-path-perl (<< 2.18), libfile-temp-perl (<< 0.2311), libio-socket-ip-perl (<< 0.42), libscalar-list-utils-perl (<< 1:1.63), libsocket-perl (<< 2.038), libxsloader-perl (<< 0.32), perl (<< 5.10.1-12), perl-modules (<< 5.20.1-3)
+Provides: libfile-path-perl (= 2.18), libfile-temp-perl (= 0.2311), libio-socket-ip-perl (= 0.42), libscalar-list-utils-perl (= 1:1.63), libsocket-perl (= 2.038), libxsloader-perl (= 0.32), perlapi-5.40.0, perlapi-5.40.1
+Pre-Depends: libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0)
+Suggests: perl, sensible-utils
+Conflicts: defoma (<< 0.11.12), doc-base (<< 0.10.3), mono-gac (<< 2.10.8.1-3), safe-rm (<< 0.8), update-inetd (<< 4.41)
+Breaks: amanda-common (<< 1:3.3.9-2), backuppc (<< 4.4.0-7~), bucardo (<< 5.5.0-1.1), debconf (<< 1.5.61), dh-haskell (<< 0.3), duck (<< 0.14.1), intltool (<< 0.51.0-4), kio-perldoc (<< 20.04.1-1), latexml (<< 0.8.4-2), libdevel-mat-dumper-perl (<< 0.42-3), libencode-arabic-perl (<< 14.2-2), libexception-class-perl (<< 1.42), libfile-path-perl (<< 2.18), libfile-spec-perl (<< 3.9100), libfile-temp-perl (<< 0.2311), libgnupg-interface-perl (<< 1.02-4), libio-socket-ip-perl (<< 0.42), liblexical-failure-perl (<< 0.001000), libmp3-tag-perl (<< 1.13-1.2), libnumber-format-perl (<< 1.76), libsbuild-perl (<< 0.67.0-1), libscalar-list-utils-perl (<< 1:1.63), libsocket-perl (<< 2.038), libur-perl (<< 0.470+ds-3), libxsloader-perl (<< 0.32), mailagent (<< 1:3.1-81-2), perl (<< 5.40.1~), perl-modules (<< 5.40.1~), pod2pdf (<< 0.42-5.1), slic3r (<< 1.2.9+dfsg-6.1), slic3r-prusa (<< 1.37.0+dfsg-1.1), texinfo (<< 6.1.0.dfsg.1-8)
+Description: minimal Perl system
+Homepage: https://dev.perl.org/perl5/
+Description-md5: 71551f199284cd26b0352827389f8b4b
+Tag: devel::interpreter, devel::lang:perl, devel::library, implemented-in::c,
+ implemented-in::perl, interface::commandline, role::devel-lib,
+ role::program, role::shared-lib
+Section: perl
+Priority: required
+Filename: pool/perl-base_5.40.1-6+deb13u1_arm64.deb
+Size: 1529152
+MD5sum: 385b51c61fa8fd05417a29444eb1f89e
+SHA256: 4cee6f6b5b4b501d82118c56aa31bbefc2491415bc03a00e21bdacff2406b288
+
+
+Package: perl-modules-5.40
+Source: perl
+Version: 5.40.1-6+deb13u1
+Installed-Size: 19993
+Maintainer: Niko Tyni <ntyni@debian.org>
+Architecture: all
+Replaces: libansicolor-perl (<< 5.01), libarchive-tar-perl (<< 3.02.001), libattribute-handlers-perl (<< 1.03), libautodie-perl (<< 2.37), libcpan-meta-perl (<< 2.150010), libcpan-meta-requirements-perl (<< 2.143), libcpan-meta-yaml-perl (<< 0.018), libdigest-perl (<< 1.20), libexperimental-perl (<< 0.032), libextutils-cbuilder-perl (<< 0.280240), libextutils-command-perl (<< 7.70), libextutils-install-perl (<< 2.22), libextutils-parsexs-perl (<< 3.510000), libfile-spec-perl (<< 3.9100), libhttp-tiny-perl (<< 0.088), libi18n-langtags-perl (<< 0.45), libio-zlib-perl (<< 1.15), libjson-pp-perl (<< 4.16000), liblocale-maketext-perl (<< 1.33), liblocale-maketext-simple-perl (<< 0.21.01), libmath-bigint-perl (<< 2.003002), libmath-complex-perl (<< 1.6200), libmodule-corelist-perl (<< 5.20250118.40), libmodule-load-conditional-perl (<< 0.74), libmodule-load-perl (<< 0.36), libmodule-metadata-perl (<< 1.000038), libnet-perl (<< 1:3.15), libnet-ping-perl (<< 2.76), libparams-check-perl (<< 0.38), libparent-perl (<< 0.241), libparse-cpan-meta-perl (<< 2.150010), libperl-ostype-perl (<< 1.010), libpod-escapes-perl (<< 1.07), libpod-simple-perl (<< 3.45), libterm-table-perl (<< 0.018), libtest-harness-perl (<< 3.48), libtest-simple-perl (<< 1.302199), libtest-tester-perl (<< 1.302199), libtest-use-ok-perl (<< 1.302199), libtest2-suite-perl (<< 0.000162), libtext-balanced-perl (<< 2.06), libthread-queue-perl (<< 3.14), libtime-local-perl (<< 1.3500), libunicode-collate-perl (<< 1.31), libversion-perl (<< 1:0.9930), perl-base (<< 5.22.0~), perl-modules, podlators-perl (<< 5.01.02)
+Provides: perl-modules
+Depends: perl-base (>= 5.40.1-1)
+Recommends: perl (>= 5.40.1-1)
+Conflicts: perl-modules (<< 5.22.0~)
+Breaks: libansicolor-perl (<< 5.01), libarchive-tar-perl (<< 3.02.001), libattribute-handlers-perl (<< 1.03), libautodie-perl (<< 2.37), libcpan-meta-perl (<< 2.150010), libcpan-meta-requirements-perl (<< 2.143), libcpan-meta-yaml-perl (<< 0.018), libdigest-perl (<< 1.20), libexperimental-perl (<< 0.032), libextutils-cbuilder-perl (<< 0.280240), libextutils-command-perl (<< 7.70), libextutils-install-perl (<< 2.22), libextutils-parsexs-perl (<< 3.510000), libfile-spec-perl (<< 3.9100), libhttp-tiny-perl (<< 0.088), libi18n-langtags-perl (<< 0.45), libio-zlib-perl (<< 1.15), libjson-pp-perl (<< 4.16000), liblocale-maketext-perl (<< 1.33), liblocale-maketext-simple-perl (<< 0.21.01), libmath-bigint-perl (<< 2.003002), libmath-complex-perl (<< 1.6200), libmodule-corelist-perl (<< 5.20250118.40), libmodule-load-conditional-perl (<< 0.74), libmodule-load-perl (<< 0.36), libmodule-metadata-perl (<< 1.000038), libnet-perl (<< 1:3.15), libnet-ping-perl (<< 2.76), libparams-check-perl (<< 0.38), libparent-perl (<< 0.241), libparse-cpan-meta-perl (<< 2.150010), libperl-ostype-perl (<< 1.010), libpod-escapes-perl (<< 1.07), libpod-simple-perl (<< 3.45), libterm-table-perl (<< 0.018), libtest-harness-perl (<< 3.48), libtest-simple-perl (<< 1.302199), libtest-tester-perl (<< 1.302199), libtest-use-ok-perl (<< 1.302199), libtest2-suite-perl (<< 0.000162), libtext-balanced-perl (<< 2.06), libthread-queue-perl (<< 3.14), libtime-local-perl (<< 1.3500), libunicode-collate-perl (<< 1.31), libversion-perl (<< 1:0.9930), maildirsync (<< 1.2-2.1), perl (<< 5.40.1~), podlators-perl (<< 5.01.02)
+Description: Core Perl modules
+Multi-Arch: foreign
+Homepage: https://dev.perl.org/perl5/
+Description-md5: d835f9fa9300bbe64c4c22ac439d0809
+Section: libs
+Priority: optional
+Filename: pool/perl-modules-5.40_5.40.1-6+deb13u1_all.deb
+Size: 3013728
+MD5sum: 8898e8a6ac5bd932c35e473dcc36c0a0
+SHA256: 4c46cdd8f3135aa1c95f07e817f8e5d9be590687441ac1c27e3a8c49400f35ce
+
+
+Package: python3
+Source: python3-defaults
+Version: 3.13.5-1
+Installed-Size: 83
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Replaces: python3-minimal (<< 3.1.2-2)
+Provides: python3-profiler, python3-supported-max (= 3.13), python3-supported-min (= 3.13)
+Depends: python3.13 (>= 3.13.5-1~), libpython3-stdlib (= 3.13.5-1)
+Pre-Depends: python3-minimal (= 3.13.5-1)
+Suggests: python3-doc (>= 3.13.5-1), python3-tk (>= 3.13.5-1~), python3-venv (>= 3.13.5-1)
+Conflicts: python3-distutils
+Description: interactive high-level object-oriented language (default python3 version)
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Description-md5: 502b4ee6378cd2f757ac37ef533462d6
+Tag: devel::interpreter, devel::lang:python, devel::library,
+ implemented-in::c, implemented-in::python, role::devel-lib,
+ role::program, role::shared-lib
+Section: python
+Priority: optional
+Filename: pool/python3_3.13.5-1_arm64.deb
+Size: 28244
+MD5sum: e0dc793adc765e706ee1f5eb029c7197
+SHA256: 8d5be256bf3bb4f07afce1aa86f0595c6939e1a6c2ea939bdcb7b36351cbe021
+
+
+Package: python3-lgpio
+Source: lg-gpio
+Version: 0.2.2-1~rpt1+trixie
+Architecture: arm64
+Maintainer: Serge Schneider <serge@raspberrypi.com>
+Installed-Size: 324
+Depends: liblgpio1 (= 0.2.2-1~rpt1+trixie), python3 (<< 3.14), python3 (>= 3.13~), python3:any, libc6 (>= 2.17)
+Homepage: https://abyz.me.uk/lg
+Priority: optional
+Section: python
+Filename: pool/python3-lgpio_0.2.2-1~rpt1+trixie_arm64.deb
+Size: 69578
+SHA512: dffd95d7de88f14cfacd5de2ce04bc7de19c0c5daef819b95c7cce1f4824fbcea258473a32e6abedb685f8cad5053a6e9b17bb79fcf9124a0dc3e38422fcf1be
+SHA256: 2df8ae455cc40d4b4b50d38ffe2b6438fa2e9d58419a3060ee5afe0e430012cc
+SHA1: 73b73e0298ba5c624caf2ce0490b14f284d1416d
+MD5sum: 5d2ebab38b2294eed3b28fc3d9fa60f4
+Description: Control GPIO pins via gpiochip devices - python3 bindings
+ The lgpio library is a fully featured library for controlling the GPIO pins
+ of the local board. It includes facilities for software PWM, callbacks on
+ level change, I2C, SPI, and UART wrappers.
+ .
+ This package contains the Python 3 bindings for liblgpio.
+
+
+Package: python3-minimal
+Source: python3-defaults
+Version: 3.13.5-1
+Installed-Size: 112
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Depends: dpkg (>= 1.13.20)
+Pre-Depends: python3.13-minimal (>= 3.13.5-1~)
+Description: minimal subset of the Python language (default python3 version)
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Cnf-Visible-Pkgname: python3
+Description-md5: 4d8f3e7631367b29d782a89023d03be4
+Tag: devel::interpreter, devel::lang:python, devel::library,
+ implemented-in::c, implemented-in::python, role::devel-lib,
+ role::program, role::shared-lib
+Section: python
+Priority: optional
+Filename: pool/python3-minimal_3.13.5-1_arm64.deb
+Size: 27244
+MD5sum: 5194772fa15e63a02ab686eb293e17ca
+SHA256: b1dff61d3e68c83c747b03399356ba707d491bcaf6e495b575d46be3143cdec8
+
+
+Package: python3-rpi-lgpio
+Source: rpi-lgpio
+Version: 0.6-0~rpt1+trixie
+Architecture: all
+Maintainer: Serge Schneider <serge@raspberrypi.com>
+Installed-Size: 58
+Depends: python3-lgpio, python3:any
+Conflicts: python3-rpi.gpio
+Provides: python3-rpi.gpio
+Homepage: https://github.com/waveform80/rpi-lgpio
+Priority: optional
+Section: python
+Filename: pool/python3-rpi-lgpio_0.6-0~rpt1+trixie_all.deb
+Size: 14450
+SHA512: 939d34a5015f49e84793deca824eacb2e077917ff2ca138f2c31a73790089da76950e95138be23b552969c62a0eaee67b0e93c80b1d472d5704e306dbdd28a09
+SHA256: 01f0a6be9aa37be66172ec2f94cdf0d6998352a8d3c1e7ef14cfe001f3cf2e36
+SHA1: ce968f817d5e009d9b198111a9fb5a5da4fb13be
+MD5sum: 3b25472818282cbb1b408abf4927ddc6
+Description: Compatibility shim for lgpio emulating the RPi.GPIO API
+ The rpi-lgpio library provides an RPi.GPIO compatible interface to the
+ lgpio library, which operates GPIO via the Linux kernel's gpiochip devices.
+ .
+ This is the Python 3 version of the API.
+
+
+Package: python3-serial
+Source: pyserial
+Version: 3.5-2
+Installed-Size: 458
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: all
+Depends: python3:any
+Suggests: python3-wxgtk3.0 | python3-wxgtk
+Description: pyserial - module encapsulating access for the serial port
+Homepage: https://github.com/pyserial/pyserial
+Description-md5: 4dab91c4e71dab549f66bda57e2ecc69
+Section: python
+Priority: optional
+Filename: pool/python3-serial_3.5-2_all.deb
+Size: 88228
+MD5sum: 714816c3acaacaba6179d2e20647c0af
+SHA256: 55adf00b96ef91b1d8ad935d134c341f7c3dd021a5666cd53e75f37144006a51
+
+
+Package: python3-smbus
+Source: i2c-tools
+Version: 4.4-2
+Installed-Size: 89
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Architecture: arm64
+Depends: python3 (<< 3.14), python3 (>= 3.13~), libc6 (>= 2.17), libi2c0 (>= 4.0)
+Recommends: i2c-tools
+Description: Python 3 bindings for Linux SMBus access through i2c-dev
+Multi-Arch: same
+Homepage: https://www.kernel.org/pub/software/utils/i2c-tools/
+Description-md5: d071d438b1fd9be7d311228cabbc262f
+Section: python
+Priority: optional
+Filename: pool/python3-smbus_4.4-2_arm64.deb
+Size: 12708
+MD5sum: 30bb8606f2301794a6678a6d604e607a
+SHA256: 141b6067104c02cdfe7e3c2d05f9fc987f34afeddc922334ccedf2b0ced6c839
+
+
+Package: python3-smbus2
+Source: smbus2
+Version: 0.4.3-1
+Installed-Size: 56
+Maintainer: Debian Electronics Team <pkg-electronics-devel@alioth-lists.debian.net>
+Architecture: arm64
+Depends: python3:any
+Description: another pure Python implementation of the python-smbus package
+Homepage: https://github.com/kplindegaard/smbus2
+Description-md5: 3fe4cbc3c7e0671d5b2f4ed9d3063e9d
+Section: python
+Priority: optional
+Filename: pool/python3-smbus2_0.4.3-1_arm64.deb
+Size: 12092
+MD5sum: 84205defa4a08a95e5628119474c17eb
+SHA256: 28b118b6c41adf0b703da49f93af24b6f25a9c2695c9e3c88bc3d8dc94417e91
+
+
+Package: python3.13
+Version: 3.13.5-2+deb13u5
+Installed-Size: 830
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Depends: python3.13-minimal (= 3.13.5-2+deb13u5), libpython3.13-stdlib (= 3.13.5-2+deb13u5), media-types | mime-support, tzdata
+Recommends: ca-certificates
+Suggests: python3.13-venv, python3.13-doc, binutils
+Breaks: python3-all (<< 3.6.5~rc1-1), python3-dev (<< 3.6.5~rc1-1), python3-venv (<< 3.6.5-2)
+Description: Interactive high-level object-oriented language (version 3.13)
+Multi-Arch: allowed
+Description-md5: 0c72d00e5340087b9f805f3bd4ae9c7f
+Section: python
+Priority: optional
+Filename: pool/python3.13_3.13.5-2+deb13u5_arm64.deb
+Size: 757492
+MD5sum: dbbe4600f7ef8c19a9efc2a7805b9d20
+SHA256: 3d027394c6afd08a2663c3da588824aa9ee0c54e3c2b4382bb9f644584bc99a1
+
+
+Package: python3.13-minimal
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Installed-Size: 6613
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: arm64
+Depends: libpython3.13-minimal (= 3.13.5-2+deb13u5), libexpat1 (>= 2.6.0), zlib1g (>= 1:1.2.0)
+Pre-Depends: libc6 (>= 2.38)
+Recommends: python3.13
+Suggests: binfmt-support
+Conflicts: binfmt-support (<< 1.1.2)
+Description: Minimal subset of the Python language (version 3.13)
+Multi-Arch: allowed
+Cnf-Visible-Pkgname: python3.13
+Description-md5: 685ad02ad5817a3f5556dd073b0ac237
+Section: python
+Priority: optional
+Filename: pool/python3.13-minimal_3.13.5-2+deb13u5_arm64.deb
+Size: 2008016
+MD5sum: a824432e84f3048184e80b28af6894a9
+SHA256: 95237a3ad99bf9366308e16f7c79449c9371c4cff9c883772fb7c254652467eb
+
+
+Package: raspi-config-core
+Source: raspi-config
+Version: 20261026+2
+Architecture: all
+Maintainer: Serge Schneider <serge@raspberrypi.com>
+Installed-Size: 143
+Breaks: raspi-config (<< 20251202)
+Replaces: raspi-config (<< 20251202)
+Priority: optional
+Section: utils
+Filename: pool/raspi-config-core_20261026+2_all.deb
+Size: 35974
+SHA512: 2b5d37c771dae7bb335bdb5bc7fc21c8a7bc70147214d9c826f77d67bee6982c33d9c1e1c11baddd914900feb63867132910e284310e23cde662088d06ba5227
+SHA256: 9a97d5102d54afc275210d39fc3be64b4293edaf7894a1921aa2e8c0039107bb
+SHA1: dbb42564b8ca594ba0b11792f53e7a97a176375d
+MD5sum: 94b854a84d020ff4b1f6cd646f20d9ee
+Description: Raspberry Pi configuration tool (script only)
+ A simple configuration tool for common Raspberry Pi administrative tasks
+ .
+ This package contains just the raspi-config script, intended for advanced,
+ non-interactive use. This package does not install any of the dependencies.
+
+
+Package: raspi-utils-dt
+Source: raspi-utils
+Version: 20260626-1
+Architecture: arm64
+Maintainer: Serge Schneider <serge@raspberrypi.com>
+Installed-Size: 242
+Depends: perl:any, libc6 (>= 2.34), libdtovl0 (>= 20250514), libfdt1 (>= 1.7.2), device-tree-compiler
+Breaks: libraspberrypi-bin, ovmerge (<< 20230123-1), raspi-utils (<< 20240402-4)
+Replaces: libraspberrypi-bin, ovmerge (<< 20230123-1), raspi-utils (<< 20240402-4)
+Homepage: https://github.com/raspberrypi/utils
+Priority: optional
+Section: utils
+Filename: pool/raspi-utils-dt_20260626-1_arm64.deb
+Size: 54914
+SHA512: c74cf3a20a2d6a1cea5f9405c5f379575578248bf53726f338cada2d2d97e4d1ac0ec822ac738ab88360ece0ce8486845823a02de868ff8a208050974ab8e724
+SHA256: 068adfdf78097ca0429da2adac0f35769e217e8db20045c0090536e690b2d606
+SHA1: 34eba55b1398f6653ba394fdcf0a105b63cc882b
+MD5sum: 0830b642a9c0905802d17e61ea804d91
+Description: Device Tree overlay utilities
+ dtmerge - A tool for applying compiled DT overlays (*.dtbo) to base Device Tree
+ files (*.dtb)
+ overlaycheck - A tool for validating the overlay files and README in a kernel
+ source tree
+ ovmerge - A tool for merging DT overlay source files (*-overlay.dts),
+ flattening and sorting .dts files for easy comparison, displaying the include
+ tree, etc
+
+
+Package: readline-common
+Source: readline
+Version: 8.2-6
+Installed-Size: 89
+Maintainer: Matthias Klose <doko@debian.org>
+Architecture: all
+Replaces: libreadline-common, libreadline4 (<< 4.3-16), libreadline5 (<< 5.0-11)
+Suggests: readline-doc
+Conflicts: libreadline-common, libreadline5 (<< 5.0-11)
+Description: GNU readline and history libraries, common files
+Multi-Arch: foreign
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Description-md5: c8e28b105311ffa41fe6e8f86c041f82
+Tag: interface::commandline, role::app-data, role::program, suite::gnu
+Section: utils
+Priority: important
+Filename: pool/readline-common_8.2-6_all.deb
+Size: 69360
+MD5sum: 699adc544b8b12ad493f3b410ad4e4af
+SHA256: f77e8aa0bf0de618f11cb0b21658a4ed60f177d63b3cf26d7fc3706b6d0eaaa9
+
+
+Package: systemd
+Version: 257.13-1~deb13u1
+Installed-Size: 13327
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Architecture: arm64
+Provides: systemd-sysusers (= 257.13-1~deb13u1), systemd-tmpfiles (= 257.13-1~deb13u1)
+Depends: libacl1 (>= 2.2.23), libapparmor1 (>= 2.13), libc6 (>= 2.41), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.3.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0), libsystemd0 (= 257.13-1~deb13u1), mount
+Pre-Depends: libc6 (>= 2.38), libsystemd-shared (= 257.13-1~deb13u1)
+Recommends: default-dbus-system-bus | dbus-system-bus, linux-sysctl-defaults, systemd-timesyncd | time-daemon, systemd-cryptsetup
+Suggests: systemd-container, systemd-homed, systemd-userdbd, systemd-boot, systemd-resolved, systemd-repart, libtss2-tcti-device0, polkitd
+Conflicts: consolekit, libpam-ck-connector, opensysusers (<< 0.7.3-4.1~), systemd-shim
+Breaks: dracut-core (<< 102-2~), less (<< 563), sicherboot (<< 0.1.6)
+Description: system and service manager
+Multi-Arch: foreign
+Homepage: https://systemd.io
+Description-md5: 2728f00e9cb47f195aa39097a3afbc42
+Tag: admin::boot, implemented-in::c, interface::daemon, role::program,
+ works-with::software:running
+Section: admin
+Priority: important
+Filename: pool/systemd_257.13-1~deb13u1_arm64.deb
+Size: 2921364
+MD5sum: 40442a42afffc12c3d63a30a15b6b413
+SHA256: dcc3ba37f0488ecd513820035b4efc300e198849f5b6437a9bac9c2f307149ab
+
+
+Package: tar
+Version: 1.35+dfsg-3.1
+Essential: yes
+Installed-Size: 3105
+Maintainer: Janos Lenart <ocsi@debian.org>
+Architecture: arm64
+Replaces: cpio (<< 2.4.2-39)
+Pre-Depends: libacl1 (>= 2.2.23), libc6 (>= 2.38), libselinux1 (>= 3.1~)
+Suggests: bzip2, ncompress, xz-utils, tar-scripts, tar-doc
+Conflicts: cpio (<= 2.4.2-38)
+Breaks: dpkg-dev (<< 1.14.26)
+Description: GNU version of the tar archiving utility
+Multi-Arch: foreign
+Homepage: https://www.gnu.org/software/tar/
+Description-md5: 48033bf96442788d1f697785773ad9bb
+Tag: admin::backup, admin::file-distribution, devel::packaging,
+ implemented-in::c, interface::commandline, role::program,
+ scope::utility, suite::gnu, use::storing, works-with-format::tar,
+ works-with::archive, works-with::file
+Section: utils
+Priority: required
+Filename: pool/tar_1.35+dfsg-3.1_arm64.deb
+Size: 802008
+MD5sum: 091a5abbd79aa35881226017eb01f545
+SHA256: c460a8294202ca3802b7c703b0bd70dd8bda1f2fc8785839595cf9d5e060d71b
+
+
+Package: tzdata
+Version: 2026c-0+deb13u1
+Installed-Size: 1358
+Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Architecture: all
+Replaces: tzdata-legacy (= 2023c-8), tzdata-legacy (= 2023c-9)
+Provides: tzdata-trixie
+Depends: debconf (>= 0.5) | debconf-2.0
+Breaks: tzdata-legacy (= 2023c-8), tzdata-legacy (= 2023c-9)
+Description: time zone and daylight-saving time data
+Multi-Arch: foreign
+Homepage: https://www.iana.org/time-zones
+Description-md5: a77a3cc9a67658dd7cfdc6547391b8f8
+Tag: role::app-data, use::timekeeping
+Section: localization
+Priority: required
+Filename: pool/tzdata_2026c-0+deb13u1_all.deb
+Size: 264156
+MD5sum: 57b7a59698976d6c0e7e769a049eb3fe
+SHA256: 813b9bbbe14ccda2b24617b8bade0ade4d745957e75921766c153d249886bd4c
+
+
+Package: udev
+Source: systemd
+Version: 257.13-1~deb13u1
+Installed-Size: 10669
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Architecture: arm64
+Replaces: systemd (<< 255~rc1-4~)
+Depends: libblkid1 (>= 2.37.2), libc6 (>= 2.38), libsystemd-shared (= 257.13-1~deb13u1), systemd | systemd-standalone-sysusers | systemd-sysusers, libkmod2, libudev1 (= 257.13-1~deb13u1)
+Conflicts: systemd (<< 255~rc1-4~)
+Breaks: systemd (<< 257.13-1~deb13u1)
+Description: /dev/ and hotplug management daemon
+Multi-Arch: foreign
+Homepage: https://systemd.io
+Description-md5: e875ddb09f46f1f7672af537f0c875ca
+Tag: admin::boot, admin::filesystem, admin::hardware, admin::kernel,
+ devel::lang:c, devel::library, hardware::detection, implemented-in::c,
+ implemented-in::shell, interface::daemon, role::devel-lib,
+ role::program
+Section: admin
+Priority: important
+Filename: pool/udev_257.13-1~deb13u1_arm64.deb
+Size: 1397196
+MD5sum: 1d0403e80ac7b8db6103593dbed536a1
+SHA256: eed77ec245475039937d5c2d5ae3bbd7241420f21277a2edbb28c60cf9fec1ca
+
+
+Package: unzip
+Version: 6.0-29+deb13u1
+Installed-Size: 495
+Maintainer: Santiago Vila <sanvila@debian.org>
+Architecture: arm64
+Depends: libbz2-1.0, libc6 (>= 2.34)
+Suggests: zip
+Description: De-archiver for .zip files
+Multi-Arch: foreign
+Homepage: https://infozip.sourceforge.net/UnZip.html
+Description-md5: b83e2b495da5d292f3fe6ab67b088c47
+Tag: implemented-in::c, interface::commandline, role::program,
+ scope::utility, use::checking, use::compressing,
+ works-with-format::zip, works-with::archive
+Section: utils
+Priority: optional
+Filename: pool/unzip_6.0-29+deb13u1_arm64.deb
+Size: 163616
+MD5sum: a020c7ef36fdc8397364f8fed70cdb2f
+SHA256: b455bc70ff59f790c619802f921fc5bd22ab25acb6394fd7505f34b93c5b2cdb
+
+
+Package: usbutils
+Version: 1:018-2
+Installed-Size: 426
+Maintainer: Aurelien Jarno <aurel32@debian.org>
+Architecture: arm64
+Depends: libc6 (>= 2.34), libudev1 (>= 196), libusb-1.0-0 (>= 2:1.0.22)
+Suggests: usbutils-py
+Description: Linux USB utilities
+Multi-Arch: foreign
+Homepage: https://github.com/gregkh/usbutils
+Description-md5: 73b1f3dbe73fc820af919d61e389439a
+Tag: hardware::usb, implemented-in::c, interface::commandline, role::program,
+ scope::utility, use::monitor, use::viewing
+Section: utils
+Priority: optional
+Filename: pool/usbutils_018-2_arm64.deb
+Size: 74404
+MD5sum: f271d6cd147c1f1f25ee3a03c9552390
+SHA256: c815572281459c506b6c69fa6dc6c79d25f0c9d4ba45077dd7e31e27a410047e
+
+
+Package: util-linux
+Version: 2.41.5-0+deb13u1
+Essential: yes
+Installed-Size: 7402
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Replaces: hardlink
+Provides: hardlink
+Pre-Depends: libpam-modules, libpam-runtime, libblkid1 (= 2.41.5-0+deb13u1), libc6 (>= 2.41), libcap-ng0 (>= 0.7.9), libcrypt1 (>= 1:4.1.0), liblastlog2-2 (= 2.41.5-0+deb13u1), libmount1 (= 2.41.5-0+deb13u1), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libsmartcols1 (= 2.41.5-0+deb13u1), libsystemd0, libtinfo6 (>= 6), libudev1 (>= 183), libuuid1 (= 2.41.5-0+deb13u1)
+Recommends: sensible-utils
+Suggests: dosfstools, kbd, util-linux-extra, util-linux-locales, wtmpdb
+Conflicts: hardlink
+Description: miscellaneous system utilities
+Multi-Arch: foreign
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: 33d0291a69ffd307cfba295915df602a
+Tag: admin::configuring, admin::filesystem, admin::hardware,
+ implemented-in::c, interface::commandline, interface::text-mode,
+ role::program, scope::utility, uitoolkit::ncurses
+Section: utils
+Priority: required
+Filename: pool/util-linux_2.41.5-0+deb13u1_arm64.deb
+Size: 1199468
+MD5sum: 3c2b4d8eb733fa138446f98ca2870e40
+SHA256: d427f83a08d46107e8f7d39f1522a8a316e785e45f04ad657d2ecb7570210d84
+
+
+Package: util-linux-extra
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Installed-Size: 2046
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Architecture: arm64
+Replaces: util-linux (<< 2.40.4-4~)
+Depends: libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libsmartcols1 (= 2.41.5-0+deb13u1), zlib1g (>= 1:1.1.4)
+Breaks: initscripts (<< 3.08-2~), util-linux (<< 2.40.4-4~)
+Description: interactive login tools
+Multi-Arch: foreign
+Homepage: https://github.com/util-linux/util-linux
+Description-md5: 6d905c81fc375da4b911c6b1488773c9
+Section: utils
+Priority: standard
+Filename: pool/util-linux-extra_2.41.5-0+deb13u1_arm64.deb
+Size: 290088
+MD5sum: 09dc951b57f4933f2370348c26c1c426
+SHA256: 541f8442351445839b73f4c2dad86403a68910a7acd0dfc9c24aab6e90ff7912
+
+
+Package: zlib1g
+Source: zlib (1:1.3.dfsg+really1.3.1-1)
+Version: 1:1.3.dfsg+really1.3.1-1+b1
+Installed-Size: 181
+Maintainer: Mark Brown <broonie@debian.org>
+Architecture: arm64
+Provides: libz1
+Depends: libc6 (>= 2.17)
+Conflicts: zlib1 (<= 1:1.0.4-7)
+Breaks: libxml2 (<< 2.7.6.dfsg-2), texlive-binaries (<< 2023.20230311.66589-8)
+Description: compression library - runtime
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description-md5: 567f396aeeb2b2b63295099aed237057
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/zlib1g_1.3.dfsg+really1.3.1-1+b1_arm64.deb
+Size: 85116
+MD5sum: 47323069c3fef2f10ccdff2be39964f1
+SHA256: 209aa5cf671e97b9eb0410844fa6df4cae2e75b0c72e7802ab6c8ece13e6ddef
+
+

@@ -1,0 +1,15 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2835";
+    fragment@0 {
+        target = <&usb>;
+        role_node: __overlay__ {
+            dr_mode = "peripheral";
+        };
+    };
+    __overrides__ {
+        dr_mode = <&role_node>, "dr_mode";
+    };
+};

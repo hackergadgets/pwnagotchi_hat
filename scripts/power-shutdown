@@ -1,0 +1,217 @@
+#!/bin/bash
+
+# ====================================================
+# Smart Shutdown Script - Notify power control board via I2C before shutdown
+# Usage: ./power-shutdown.sh [-s seconds]
+# If no delay is specified, shutdown immediately
+# ====================================================
+
+# Configuration parameters
+I2C_BUS=1          # I2C bus number (usually 1)
+I2C_ADDR=0x50      # Power control board I2C address (modify according to actual situation)
+I2C_REG=0x13       # Register address to write to
+SHUTDOWN_CMD=0x01  # Shutdown command (modify according to power board protocol)
+DELAY_TIME_REG=0x14
+
+# Logging function
+log_msg() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1"
+}
+
+# Display help information (critical: exit directly after displaying, do not return to main logic)
+show_help() {
+    echo "Usage: $0 [options]"
+    echo ""
+    echo "Function: Send I2C message to notify power control board before shutdown"
+    echo ""
+    echo "Options:"
+    echo "  -s, --seconds seconds    Specify shutdown delay in seconds"
+    echo "                           If not specified, shutdown immediately"
+    echo "  -h, --help               Display this help information"
+    echo ""
+    echo "Examples:"
+    echo "  $0                       # Shutdown immediately"
+    echo "  $0 -s 60                  # Shutdown after 60 seconds"
+    echo "  $0 --seconds 300          # Shutdown after 5 minutes"
+    echo "  $0 -h                     # Display help information"
+    exit 0  # Core fix: force exit after displaying help, do not execute subsequent code
+}
+
+# Permission check function (sudo only needed for non-help scenarios)
+check_sudo_permission() {
+    # Check if help parameters (-h/--help) are included
+    local has_help_arg=0
+    for arg in "$@"; do
+        if [ "$arg" = "-h" ] || [ "$arg" = "--help" ]; then
+            has_help_arg=1
+            break
+        fi
+    done
+
+    # Non-help scenario + not running as root → prompt and exit
+    if [ $has_help_arg -eq 0 ] && [ "$EUID" -ne 0 ]; then
+        echo "Error: This script (except for viewing help) must be executed with sudo!"
+        echo "Correct usage examples:"
+        echo "  sudo $0              # Shutdown immediately"
+        echo "  sudo $0 -s 60        # Shutdown after 60 seconds"
+        echo "  $0 -h                # View help (no sudo needed)"
+        exit 1
+    fi
+}
+
+# Check if i2c-tools is installed
+check_i2c_tools() {
+    if ! command -v i2cset &> /dev/null; then
+        log_msg "Error: i2c-tools is not installed"
+        log_msg "Please run: sudo apt-get install i2c-tools"
+        return 1
+    fi
+    return 0
+}
+
+# Check if I2C device exists
+check_i2c_device() {
+    if ! i2cdetect -y $I2C_BUS | grep -q "$(printf "%02x" $((I2C_ADDR)) )"; then
+        log_msg "Warning: I2C device address 0x$(printf "%02x" $I2C_ADDR) is not responding"
+        log_msg "Continuing with shutdown..."
+        return 1
+    else
+        log_msg "PwnagotchiHat detected"
+    fi
+    return 0
+}
+
+# Display shutdown countdown
+countdown() {
+    local seconds=$1
+    
+    # Ensure seconds is a number
+    if [[ ! $seconds =~ ^[0-9]+$ ]]; then
+        seconds=0
+    fi
+    
+    while [ $seconds -gt 0 ]; do
+        echo -ne "⏰ System will shutdown in $seconds seconds... (Press Ctrl+C to cancel)\r"
+        sleep 1
+        ((seconds--))
+    done
+    echo ""  # New line
+}
+
+# Parse command line arguments (core fix: prioritize -h handling, avoid returning delay value)
+parse_args() {
+    # First check for -h/--help parameters (highest priority)
+    for arg in "$@"; do
+        if [ "$arg" = "-h" ] || [ "$arg" = "--help" ]; then
+            show_help  # Directly call help and exit, do not return any value
+        fi
+    done
+
+    local delay=0
+    
+    # Parse -s/--seconds parameters
+    OPTIND=1
+    while getopts "s:" opt; do  # Remove h option (already handled earlier)
+        case $opt in
+            s)
+                if [[ $OPTARG =~ ^[0-9]+$ ]]; then
+                    delay=$OPTARG
+                else
+                    log_msg "Error: -s parameter must be a number"
+                    exit 1  # Parameter error, exit directly without executing shutdown
+                fi
+                ;;
+            \?)
+                log_msg "Error: Invalid parameter"
+                show_help  # Invalid parameter, show help and exit
+                ;;
+        esac
+    done
+    
+    echo $delay
+    return 0
+}
+
+# Main function
+main() {
+    check_sudo_permission
+
+    local cmd=$SHUTDOWN_CMD
+    # Core fix: first check if it's a help parameter, avoid executing subsequent logic
+    if [[ " $* " =~ " -h " ]] || [[ " $* " =~ " --help " ]]; then
+        show_help
+    fi
+
+    # Parse parameters, get delay time
+    local delay=$(parse_args "$@")
+    local parse_result=$?
+    
+    # Exit if parameter parsing fails
+    if [ $parse_result -ne 0 ]; then
+        exit 1
+    fi
+    
+    # Handle empty delay value
+    if [ -z "$delay" ]; then
+        delay=0
+    fi
+    
+    log_msg "===== Smart Shutdown Script Started ====="
+    log_msg "Current user: $(whoami)"
+    
+    # Display shutdown mode
+    if [ "$delay" -gt 0 ] 2>/dev/null; then
+        log_msg "Shutdown mode: Delayed by $delay seconds"
+    else
+        log_msg "Shutdown mode: Immediate shutdown"
+        delay=0
+    fi
+    
+    # Check permissions
+    if [ "$EUID" -ne 0 ]; then 
+        log_msg "Warning: Running as regular user"
+        log_msg "Shutdown operation may require root privileges"
+    fi
+    
+    # Check i2c-tools and send notification
+    if check_i2c_tools; then
+        log_msg "Checking if PwnagotchiHat is detected"
+        check_i2c_device
+        # send_i2c_notification $delay
+    else
+        log_msg "Continuing with shutdown (skipping I2C notification)..."
+    fi
+    
+    # Countdown
+    if [ "$delay" -gt 0 ] 2>/dev/null; then
+        log_msg "Waiting $delay seconds before shutdown..."
+        countdown "$delay"
+    else
+        log_msg "Shutting down immediately..."
+    fi
+    
+    # Execute shutdown
+    systemctl stop pwnagotchi
+    log_msg "Executing system shutdown..."
+    sleep 1
+    # Send shutdown command
+    if i2cset -y $I2C_BUS $I2C_ADDR $I2C_REG $cmd b; then
+        log_msg "✅ I2C shutdown command sent successfully"
+    else
+        log_msg "❌ Failed to send I2C shutdown command"
+    fi
+    sleep 0.1
+    if command -v systemctl &> /dev/null; then
+        systemctl poweroff
+    elif [ -f /sbin/shutdown ]; then
+        shutdown -h now
+    else
+        halt -p
+    fi
+}
+
+# Catch Ctrl+C interrupt
+trap 'echo ""; log_msg "⚠️ Shutdown cancelled by user"; exit 0' INT
+
+# Execute main function
+main "$@"

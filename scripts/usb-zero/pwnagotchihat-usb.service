@@ -1,0 +1,31 @@
+[Unit]
+Description=PwnagotchiHat USB Mode Daemon
+Documentation=https://github.com/HackGiter/pwnagotchi-hat
+After=local-fs.target systemd-udevd.service systemd-modules-load.service sys-kernel-config.mount
+Requires=sys-kernel-config.mount
+
+[Service]
+Type=simple
+ExecStartPre=/sbin/modprobe i2c-dev
+ExecStartPre=/sbin/modprobe dwc2
+ExecStartPre=/sbin/modprobe libcomposite
+ExecStart=/usr/local/bin/pwnagotchihat-usb-daemon
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+# 运行权限
+User=root
+Group=root
+
+# 进程管理
+KillMode=control-group
+KillSignal=SIGTERM
+TimeoutStopSec=25
+
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
